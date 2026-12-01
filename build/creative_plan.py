@@ -296,8 +296,10 @@ def build_creative_plan(data, out_dir):
     wb = openpyxl.Workbook()
     _build_brand_pack(wb, data)
     _build_tracker(wb, data)
-    if data.get("broll"):
-        build_broll_sheet(wb, data["broll"])
+    # No B-ROLL LIST tab: the clip checklist moved into the Video Ad Scripts,
+    # and the Creative Plan is the team's internal asset tracker, not a
+    # briefing tool (Liam, 2026-12-01). build_broll_sheet stays for older
+    # per-client scripts that still call it.
     # No AD COPY tab: ad copy ships as its own workbook via build/ad_copy.py.
 
     filename = T.deliverable_filename(data["client_business_name"], "Creative Plan", campaign=data.get("campaign"))

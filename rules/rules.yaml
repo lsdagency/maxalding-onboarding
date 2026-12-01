@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.46.0"
+version: "0.47.0"
 
 banned_characters:
   - id: em-dash
@@ -105,7 +105,7 @@ script_craft:
   hook_says_the_real_point: "A hook says the real point and is literally true to a stranger (not nobody talked to me about exercise, but nobody told me training could help with it), and the niche is why the line matters, never a trait bolted on the end. Feedback 2026-11-04 (CSS PER-FIT)."
 
 broll_list:
-  rule: "Every Creative Plan has a B-ROLL LIST tab of specific clips (#, CLIP, WHERE AND WHEN, HOW TO FILM, LENGTH, USED IN, WHO'S IN SHOT, STATUS, FINAL ASSET), each tied to the ads it feeds and filmable by the client. data['broll'], build_broll_sheet."
+  rule: "The B-Roll clip checklist is the last section of the Video Ad Scripts (B-ROLL TO FILM: # with a tick box, what to film and who's in shot, where and how, length), plus a B-Roll row on page one. No B-ROLL LIST tab in the Creative Plan, which is the team's internal asset tracker, not a briefing tool. data['broll'] keeps used_in for the team. Liam, 2026-12-01 (EssorNoir Fitness)."
   whole_sessions: "Lead the list with whole-session recordings (phone on a tripod, set up once, left running), with the specific clips as a guide to what the editor pulls out. More authentic footage for less of the client's time. Liam, 2026-11-19 (Fisica)."
   source: "Liam, 2026-10-22 (Relentless Generation)."
 

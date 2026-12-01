@@ -2,6 +2,12 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.47.0] - 2026-12-01
+
+### Changed
+- B-Roll moved out of the Creative Plan into the Video Ad Scripts: a B-ROLL TO FILM section after the videos (clip number with a tick box, what to film and who's in shot, where and how, length) and a B-Roll row on the page-one table. build_creative_plan no longer adds a B-ROLL LIST tab. Liam (EssorNoir Fitness): the Creative Plan is the team's internal asset tracker, not a briefing tool; everything the client films lives in the scripts doc.
+- creative-plan-spec.md, script-guidelines.md and rules.yaml updated to match; build_broll_sheet kept only for older per-client scripts.
+
 ## [0.46.0] - 2026-12-01
 
 ### Added

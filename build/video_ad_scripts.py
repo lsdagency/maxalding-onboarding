@@ -325,6 +325,34 @@ def _takes(doc, rows, whole=None):
     _widths(table, [3.4, 11.2, 2.4])
 
 
+def _broll(doc, clips):
+    """# | WHAT TO FILM | WHERE AND HOW | LENGTH, one clip per row with a box to tick.
+
+    The client's B-Roll checklist lives here with everything else they film,
+    not in the Creative Plan, which is the team's internal asset tracker
+    (Liam, 2026-12-01). Clip numbers stay stable so the plan can point at them.
+    """
+    table = _grid(doc, 4)
+    _header_row(table, ["#", "WHAT TO FILM", "WHERE AND HOW", "LENGTH"])
+    for i, c in enumerate(clips, start=1):
+        row = table.add_row()
+        _keep_row(row)
+        num, clip, how, length = row.cells
+        _shade(num, FILL_LIGHT)
+        _cell_text(num, str(i), bold=True, center=True, space_after=1)
+        _cell_text(num, TICK, color=LABEL_GREY, size=12, center=True, first=False, space_after=0)
+        _cell_text(clip, c.get("clip", ""), bold=True, size=10)
+        if c.get("who"):
+            _cell_text(clip, "In shot: " + c["who"], italic=True, color=T.COLOR_DIRECTION_GREY,
+                       size=9, first=False, space_after=0)
+        if c.get("where"):
+            _cell_text(how, c["where"], bold=True, size=9.5, space_after=1)
+        if c.get("how"):
+            _cell_text(how, c["how"], size=9.5, first=not c.get("where"), space_after=0)
+        _cell_text(length, c.get("length", ""), italic=True, color=T.COLOR_DIRECTION_GREY, size=9)
+    _widths(table, [1.2, 6.0, 7.6, 2.2])
+
+
 def _questions(doc, rows):
     """Numbered interview questions with what to get them talking about."""
     table = _grid(doc, 3)
@@ -389,7 +417,12 @@ def _script_plan(concept):
 
     rows = []
     for i, hook in enumerate(used, start=1):
-        label = f"Hook {i}" if test else (f"1. {opening}" if labelled else opening)
+        if test:
+            # A hook test on a labelled script keeps the step numbering: every
+            # hook is step 1 (Liam, 2026-11-20, CSS PER-FIT).
+            label = f"1. {opening}, hook {i}" if labelled else f"Hook {i}"
+        else:
+            label = f"1. {opening}" if labelled else opening
         note = f'Then carry straight on: "{carry}" and stop.' if carry else None
         rows.append({"label": label, "line": hook, "note": note,
                      "length": _about(_seconds(hook))})
@@ -488,6 +521,17 @@ def build_video_ad_scripts(data, out_dir, workspace=None):
             _cell_text(c[1], concept.get("title", concept.get("name", "")), bold=True)
             _cell_text(c[2], concept.get("where", ""))
             _cell_text(c[3], _you_film(concept, kind, plans.get(n, (None,))[0]))
+            _cell_text(c[4], TICK, size=14, center=True)
+        clips = data.get("broll") or []
+        if clips:
+            row = table.add_row()
+            _keep_row(row)
+            c = row.cells
+            _shade(c[0], FILL_LIGHT)
+            _cell_text(c[0], str(len(concepts) + 1), bold=True, center=True)
+            _cell_text(c[1], "B-Roll", bold=True)
+            _cell_text(c[2], meta.get("broll_where", "Around your normal sessions and your day"))
+            _cell_text(c[3], f"{len(clips)} short clips, listed at the end")
             _cell_text(c[4], TICK, size=14, center=True)
         _widths(table, [0.9, 4.4, 4.6, 5.5, 1.6])
         _gap(doc)
@@ -609,6 +653,24 @@ def build_video_ad_scripts(data, out_dir, workspace=None):
             _table(doc, ["PILLAR", "EXAMPLE OPENING LINE", "MORE IDEAS"], org, [3.5, 5.0, 8.0])
             # Only the pillars table. Extra notes and "when a post runs as an
             # ad" read as commentary to the client (Liam, 2026-10-22).
+
+    # B-Roll to film: the client's clip checklist, after the videos (Liam,
+    # 2026-12-01, moved out of the Creative Plan).
+    clips = data.get("broll") or []
+    if clips:
+        from docx.shared import Pt
+        doc.add_page_break()
+        _banner(doc, "B-ROLL", "B-ROLL TO FILM")
+        _gap(doc)
+        para = doc.add_paragraph()
+        para.paragraph_format.space_before = Pt(8)
+        para.paragraph_format.space_after = Pt(2)
+        run = para.add_run(meta.get("broll_intro") or (
+            "Short clips of your sessions and your day that sit under the voice in every ad. "
+            "Nothing polished, and there's no such thing as too much. Tick each one off as you film it."))
+        T._set_run_font(run, size=SIZE_INTRO, color=T.COLOR_BLACK)
+        _section(doc, "The clips")
+        _broll(doc, clips)
 
     # No take checklist: Liam removed it as AI commentary (2026-10-22). The
     # per-take tick box is part of the takes table, not a separate list.
