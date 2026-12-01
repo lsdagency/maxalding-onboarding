@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.45.0"
+version: "0.46.0"
 
 banned_characters:
   - id: em-dash
@@ -144,6 +144,12 @@ ai_cadences:
   comma_stacked_repeat_source: "Feedback 2026-09-30 (Unstoppable Training Studio): Liam flagged write down every rep, every weight as a habit across drafts."
   comma_tacked_filler: "Never paste the client's counted filler after a comma onto a written sentence (My clients are busy, you know). Fillers are register evidence, not decoration; write the plain sentence a person would say. Read-back check."
   comma_tacked_fragment: "No two or three word qualifier bolted onto a finished sentence after a comma (Your first hour of personal training is free, at home) and no label-comma-fragment lines (Free PT session, Kingston and Richmond). Fold the qualifier in where a person would say it (Your first hour of at home personal training is free). Sweep comma triplets of fragments (No driving, no parking, no getting cold) in the same pass. Applies to ad copy and lead forms, not only spoken lines. Read-back check, from Liam 2026-10-20."
+  it_starts_with: "Never open a line with It starts with (or It all starts with). Nobody says it out loud. Say it the way a coach walks someone through it: First, we'll sit down and go through your week. Validator warning it-starts-with."
+  it_starts_with_source: "Feedback 2026-12-01 (EssorNoir Fitness): Liam, 'you always come up with the line it starts with, that's not good english and it doesn't sound like someone speaking'."
+  future_tense_offer: "When a script walks a prospect through what working with the coach will be like, use the future tense (I'll coach you, you'll get, we'll track), not brochure present tense (I coach you). Read-back check."
+  future_tense_offer_source: "Feedback 2026-12-01 (EssorNoir Fitness): Liam, 'I'll coach you, not I coach you'."
+  storytelling_open_as_coach: "The Storytelling video's opening line establishes the person as the coach they are now, then goes back to the past, and the story includes why they switched to coaching, from a source. Read-back check."
+  storytelling_open_as_coach_source: "Feedback 2026-12-01 (EssorNoir Fitness): the first 10s were all backstory with no training, and the motivation for the switch was missing."
   stating_the_obvious: "Cut any body line or CTA that only restates what the offer's name already tells the viewer (every session is one coach and one player, for a one-to-one coach). Spend the line on something they don't know. Read-back check."
   credential_so_what: "A past club, academy or title is not a hook on its own. Say what the coach was missing at that stage and what the customer gets now because of it, sourced from the client's own story."
   stating_the_obvious_source: "Feedback 2026-10-22 (Relentless Generation): Liam, on working draft v1."

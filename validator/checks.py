@@ -573,6 +573,26 @@ def run_set_checks(segments) -> list:
     return violations
 
 
+def check_it_starts_with(seg: Segment) -> list:
+    if seg.kind not in CONTENT_KINDS:
+        return []
+    m = rules.IT_STARTS_WITH.search(seg.text)
+    if not m:
+        return []
+    return [
+        Violation(
+            rule="it-starts-with",
+            message=(
+                f'stock opener "{m.group(0)}"; say it the way a person would '
+                "(First, we'll sit down and...)"
+            ),
+            location=seg.location,
+            snippet=_snippet(seg.text, m.start()),
+            severity="warn",
+        )
+    ]
+
+
 SEGMENT_CHECKS = [
     check_characters,
     check_banned_words,
@@ -588,6 +608,7 @@ SEGMENT_CHECKS = [
     check_tracker_date,
     check_no_date,
     check_post_copy_punctuation,
+    check_it_starts_with,
 ]
 
 

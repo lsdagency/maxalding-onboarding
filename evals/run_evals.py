@@ -64,6 +64,8 @@ BAD_CASES = [
     ("venue language, through our doors", "The moment you come through our doors we know your name", "content", "venue-language"),
     ("venue language, under one roof", "Everything you need is under one roof", "content", "venue-language"),
     ("venue language, our facility", "Sessions run in our facility seven days a week", "content", "venue-language"),
+    ("stock opener it starts with", "It starts with your week. We go through your working hours", "content", "it-starts-with"),
+    ("stock opener it all starts with", "It all starts with a consultation call with me", "content", "it-starts-with"),
 ]
 
 # (description, text, kind) that must produce zero violations
@@ -86,6 +88,8 @@ GOOD_CASES = [
     ("a lapsed gym membership is not venue language", "She had a gym membership for two years and used it twice", "content"),
     ("outdoor copy stays clean", "Training outdoors at Glenhaven Oval, rain or shine", "content"),
     ("come and train is not come inside", "Come and train with us on Saturday morning", "content"),
+    ("a session that starts with a warm-up is fine", "Every session starts with a proper warm-up", "content"),
+    ("first, we'll sit down is the spoken version", "First, we'll sit down and go through what your week actually looks like", "content"),
 ]
 
 

@@ -313,3 +313,13 @@ HOOK_FILLER_OPENER = re.compile(
     r"real quick|quick one|here'?s the thing|the thing is)\b",
     re.IGNORECASE,
 )
+
+
+# ---------------------------------------------------------------------------
+# The stock opener "It starts with" (Feedback 2026-12-01, EssorNoir Fitness).
+# Liam: "you always come up with the line 'it starts with', that's not good
+# english and it doesn't sound like someone speaking". A person talking a
+# prospect through the offer says "First, we'll sit down and...". WARNING,
+# so the author rewrites the line rather than swapping a synonym in.
+# ---------------------------------------------------------------------------
+IT_STARTS_WITH = re.compile(r"\bit (?:all )?(?:starts|begins) with\b", re.IGNORECASE)

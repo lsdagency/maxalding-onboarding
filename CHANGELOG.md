@@ -2,6 +2,13 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.46.0] - 2026-12-01
+
+### Added
+- Validator rule `it-starts-with` (warning): flags the stock opener "It starts with" / "It all starts with" in any copy. From EssorNoir Fitness, where Liam flagged it as a line the writer always reaches for. Evals added (two bad, two good).
+- writing-rules.md AI cadences: the "It starts with" opener, and talking a prospect through the offer in the future tense (I'll coach you, not I coach you).
+- script-guidelines.md Storytelling: the opening line establishes the coach as they are now before the backstory, and the story says why they switched to coaching, from a source.
+
 ## [0.45.0] - 2026-11-27
 
 ### Changed
