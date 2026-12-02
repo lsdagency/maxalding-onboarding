@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.47.2] - 2026-12-02
+
+### Changed
+- script-guidelines.md: bodies are labelled beats in chat drafts too; a Myth Buster uses a belief the audience genuinely holds; never compare a fitness price to a takeaway or junk food; spelling a price out in words does not make it human (use £29). From Liam's second review of the Unstoppable Training Studio refresh.
+
 ## [0.47.1] - 2026-12-02
 
 ### Changed
