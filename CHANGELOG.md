@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.47.1] - 2026-12-02
+
+### Changed
+- script-guidelines.md: text-on-screen and POV videos carry one line of text the whole way through (never a sequence of text cards); an Audience Addresser is built on the audience's own reasons, not the business's features; process lines are rewritten as what the person gets; scripts for a second-language speaker are read back in that voice and never repeat the hook's words. editing-playbook.md gets the one-line rule for the edit arm. rules.yaml one_line_on_screen and audience_reasons_not_features. From Liam's review of the Unstoppable Training Studio refresh scripts.
+
 ## [0.47.0] - 2026-12-01
 
 ### Changed
