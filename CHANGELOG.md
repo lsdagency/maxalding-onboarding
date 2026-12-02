@@ -2,6 +2,14 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.48.0] - 2026-12-02
+
+### Added
+- build/asset_tracker.py: the Creative Plan as a plain asset tracker, two worksheets (VIDEOS: concept, on camera, ads, filmed, status, final asset, notes; STATICS: concept, Figma template, headline on graphic, photo, status, final asset, notes), dropdowns on FILMED and STATUS, no brief columns. Liam (Unstoppable Training Studio): the plan is no longer a brief for an editor, it's for us to check assets are filmed, done and live.
+
+### Changed
+- creative-plan-spec.md and rules.yaml creative_plan_is_a_tracker.
+
 ## [0.47.2] - 2026-12-02
 
 ### Changed

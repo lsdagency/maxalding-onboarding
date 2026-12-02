@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.47.2"
+version: "0.48.0"
 
 banned_characters:
   - id: em-dash
@@ -75,6 +75,7 @@ premium_framing:
 never_fabricate_biography:
   rule: "Every biographical claim about the client (what they played, where they trained, what happened to them, how long they have coached) must be traceable to the onboarding documents or their own transcripts. Name the source before it ships. It fits the story is not a source."
   source: "Feedback 2026-08-13 (Xcelerate Performance): the Storytelling concept, the VSL and two ad copy posts were built on the coach having been the kid stuck on the wing. He had never played rugby, and the word appears nowhere in any source."
+  creative_plan_is_a_tracker: "The Creative Plan is a plain asset tracker built with build/asset_tracker.py (VIDEOS: concept, on camera, ads, filmed, status, final asset, notes; STATICS: concept, Figma template, headline on graphic, photo, status, final asset, notes). No brief columns. Feedback 2026-12-02 (Unstoppable Training Studio)."
   one_line_on_screen: "A text-on-screen or POV video holds ONE line of text the whole way through while the B-roll cycles; never a sequence of different text cards. Offer 2 or 3 alternative lines. Feedback 2026-12-02 (Unstoppable Training Studio)."
   audience_reasons_not_features: "An Audience Addresser is built on the audience's own reasons and moments (school run done, partner at work, an hour of their own, big gyms intimidating, wanting guidance); features are a supporting line. Process lines (we sit, we check, we train) are rewritten as what the person gets. Feedback 2026-12-02 (Unstoppable Training Studio)."
   rewrite_not_confirm: "A biographical line that goes past its source is rewritten to what the source says, never sent to the client to confirm. Where the client's pages disagree on a detail, use the better-supported version and note it. Feedback 2026-10-27 (CSS PER-FIT)."

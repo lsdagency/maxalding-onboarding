@@ -2,6 +2,8 @@
 
 Build with the Python build module (build/creative_plan.py). TWO tabs: BRAND PACK and CREATIVE TRACKER.
 
+**It is a plain tracker now, not an editor brief** (Liam, 2026-12-02, Unstoppable Training Studio): we edit and design in-house, so build it with build/asset_tracker.py. VIDEOS: #, CONCEPT, ON CAMERA, ADS (the files that come out of it), FILMED (To film, Filmed, Not needed), STATUS (Briefed, In Edit, Feedback, Signed Off, Live), FINAL ASSET, NOTES. STATICS: #, CONCEPT, FIGMA TEMPLATE, HEADLINE (ON GRAPHIC), PHOTO, STATUS (Briefed, In Design, Feedback, Signed Off, Live), FINAL ASSET, NOTES. No BEATS, DETAILS, EDITING DIRECTION or FILMING DIRECTION columns; beats and filming notes live in the Video Ad Scripts, static copy and design notes in the build data. The older VIDEOS/STATICS brief layout below is kept for reference only.
+
 **The Creative Plan is the team's internal asset tracker, not a briefing tool** (Liam, 2026-12-01). It tracks every asset in the campaign (status, final asset, what each concept is for). Everything the client films, scripts and B-Roll alike, lives in the Video Ad Scripts.
 
 Ad copy is NOT a tab in the Creative Plan. It always ships as its own workbook, built with build/ad_copy.py and named "MAXALDING - [Client] - [Campaign] - Meta Ad Copy.xlsx" (Feedback 2026-08-06, Kure by Konrad). The AD COPY section below is the content spec for that separate workbook, and remains the single source of truth for the ad copy rules.
