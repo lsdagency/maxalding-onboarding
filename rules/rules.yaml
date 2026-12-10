@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.49.1"
+version: "0.50.0"
 
 banned_characters:
   - id: em-dash
@@ -293,6 +293,14 @@ creative_plan:
   ad_copy_separate_workbook: "Ad copy is NOT a tab in the Creative Plan. The Creative Plan has TWO tabs (BRAND PACK, CREATIVE TRACKER). Ad copy always ships as its own workbook built by build/ad_copy.py and named MAXALDING - [Client] - [Campaign] - Meta Ad Copy.xlsx. build.build_all builds it alongside the Creative Plan whenever ad_copy.concepts is present."
   ad_copy_separate_workbook_source: "Feedback 2026-08-06 (Kure by Konrad)"
   source: "System Prompt s8; Feedback 2026-06-18"
+
+creative_rollout:
+  rule: "Size every creative pack from the monthly ad budget: 1 concept per £100 a month (always the £ equivalent, AU$200 = £100), half video, half static, odd one to video, floor 3 and 3. Modelled on £1,000 and scaled in proportion: M1 5 unique videos (Hook 1) and 5 unique statics; M2 scale the 2 winning videos and test their other 2 hooks (Lian edits after month 1), keep the 2 winning statics and add 3 new; M3 scale the winners with spend up 50 percent, test the last 5 statics, start the M4 to M6 pack. Static pack of 15 (5 M1, 3 M2, 5 M3, 2 spares), at least one carousel."
+  hooks: "Every video concept is briefed and filmed with 3 hooks in the first shoot (replaces one hook per script). The interview concept counts as one video concept; its 3 interviews (3 different people) stand in for the 3 hooks."
+  winners: "Lowest cost per lead, read alongside CTR, thumb-stop ratio and hold rate."
+  build: "rollout block in the client data; build/rollout.py works out the counts; build/asset_tracker.py adds MONTH and a ROLLOUT tab and refuses a mismatched pack; build/video_ad_scripts.py requires 3 hooks per scripted video; validator rule rollout-counts. A pack outside the rule sets rollout.waived with the reason."
+  reference: skills/client-onboarding/references/creative-rollout.md
+  source: "Liam, 2026-12-10"
 
 workspace:
   rule: "The package is read-only at runtime. Writable state lives in the workspace folder."

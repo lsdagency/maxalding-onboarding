@@ -492,6 +492,22 @@ def build_video_ad_scripts(data, out_dir, workspace=None):
     meta = data.get("scripts", {})
     concepts = meta.get("concepts", [])
 
+    # Budget rollout (Liam, 2026-12-10): every scripted video is briefed with
+    # 3 hooks, all filmed in the first shoot. Hook 1 runs in month 1 and Lian
+    # edits Hooks 2 and 3 onto the winners after month 1, so the client never
+    # has to film again. The interview concept films 3 people instead.
+    from . import rollout as R
+    if R.active(data):
+        for concept in concepts:
+            if _kind(concept) != "script":
+                continue
+            hooks = [h for h in concept.get("hooks", []) if h]
+            if len(hooks) != R.HOOKS_PER_VIDEO:
+                raise ValueError(
+                    f"Video '{concept.get('name', '?')}' has {len(hooks)} hooks; under the budget "
+                    f"rollout every video is briefed with {R.HOOKS_PER_VIDEO} (build/rollout.py).")
+            concept["hook_test"] = True
+
     T.add_header_block(
         doc,
         client=data.get("client_business_name", ""),

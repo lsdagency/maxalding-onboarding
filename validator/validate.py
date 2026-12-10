@@ -345,6 +345,64 @@ def check_crm_placeholders(segments, path) -> list:
     return found
 
 
+def check_rollout(path) -> list:
+    """rollout-counts: a Creative Plan with a ROLLOUT tab must carry exactly the
+    assets its budget calls for (build/rollout.py, Liam, 2026-12-10): 1 concept
+    per 100 GBP, half video, half static, a static pack of 3x the month-1
+    statics split M1 / M2 / M3 / Spare, and at least one carousel. Workbooks
+    without a ROLLOUT tab (older packs, ad copy) are not judged."""
+    from .checks import Violation
+    try:
+        import openpyxl
+    except Exception:
+        return []
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    if "ROLLOUT" not in wb.sheetnames or "STATICS" not in wb.sheetnames or "VIDEOS" not in wb.sheetnames:
+        return []
+    try:
+        from build.rollout import counts, CAROUSEL_WORD
+        from build.asset_tracker import BUDGET_LABEL
+    except Exception:
+        return []
+    gbp = None
+    for row in wb["ROLLOUT"].iter_rows(values_only=True):
+        if row and row[0] == BUDGET_LABEL:
+            gbp = row[1]
+    if not isinstance(gbp, (int, float)):
+        return [Violation(rule="rollout-counts", severity="error", location=f"{path}:ROLLOUT",
+                          message=f"ROLLOUT tab has no numeric {BUDGET_LABEL} row", snippet="")]
+    want = counts(float(gbp))
+
+    def rows(name):
+        it = wb[name].iter_rows(values_only=True)
+        header = [str(h or "") for h in next(it)]
+        return [dict(zip(header, r)) for r in it if any(c not in (None, "") for c in r)]
+
+    found = []
+
+    def flag(msg):
+        found.append(Violation(rule="rollout-counts", severity="error",
+                               location=f"{path}", message=msg, snippet=""))
+
+    videos = [r for r in rows("VIDEOS") if str(r.get("MONTH") or "M1") == "M1"]
+    if len(videos) != want["videos"]:
+        flag(f"{len(videos)} month-1 video concepts; a budget of £{gbp:,.0f} calls for {want['videos']} "
+             "(1 concept per £100, half video)")
+    statics = rows("STATICS")
+    targets = {"M1": want["statics_m1"], "M2": want["statics_m2_new"],
+               "M3": want["statics_m3_new"], "Spare": want["static_spares"]}
+    for month, n in targets.items():
+        got = len([r for r in statics if str(r.get("MONTH") or "") == month])
+        if got != n:
+            flag(f"{got} statics marked {month}; a budget of £{gbp:,.0f} calls for {n} "
+                 f"(pack of {want['static_pack']}: {want['statics_m1']} M1, {want['statics_m2_new']} M2, "
+                 f"{want['statics_m3_new']} M3, {want['static_spares']} spare)")
+    if statics and not any(CAROUSEL_WORD in f"{r.get('CONCEPT') or ''} {r.get('FIGMA TEMPLATE') or ''}".lower()
+                           for r in statics):
+        flag("the static pack has no carousel; at least one static is a carousel")
+    return found
+
+
 def scan_file(path: str, check_names: bool = True) -> list:
     ext = os.path.splitext(path)[1].lower()
     violations = []
@@ -370,6 +428,8 @@ def scan_file(path: str, check_names: bool = True) -> list:
         violations.extend(check_other_clients(segments, other_client_names(path)))
     if ext in DOCX_EXTS:
         violations.extend(check_crm_placeholders(segments, path))
+    if ext in XLSX_EXTS:
+        violations.extend(check_rollout(path))
     return violations
 
 

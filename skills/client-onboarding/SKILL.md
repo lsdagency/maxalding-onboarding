@@ -37,7 +37,8 @@ A green QA gate is necessary but NOT sufficient. The deterministic validator onl
 - Seasonal and environmental context identified, and either woven through the concepts it genuinely serves or explicitly ruled out at the Stage 2 gate.
 - The AD COPY self-check in references/creative-plan-spec.md run in full, not skimmed.
 - Invoked the mandated craft skill for each deliverable (see Skill invocations below). The skills inform craft (angles, PAS and BAB, value before ask, voice of customer); the plugin reference rules win on any conflict (no weight figures or invented stats, no exclamation marks, fixed AD COPY and CRM structures, the framing decision, no "guarantee" if the client bans it).
-- Hooks are labelled Hook 1: / Hook 2: / Hook 3: (Audience Addresser tagged age, role, situation), short enough that the label plus the hook fits the word limit, and drawn from varied Meta hook angles, not three rewordings of one idea.
+- The pack is sized from the monthly budget per references/creative-rollout.md: 1 concept per £100 (the £ equivalent for other currencies, AU$200 = £100), half video and half static, a static pack of 3x the month-1 statics split M1, M2, M3 and Spare with at least one carousel. `rollout` set in the client data. Ask for the monthly budget at the Stage 2 gate if the documents don't give it.
+- Every video concept has exactly 3 hooks, all filmed in the first shoot. The interview concept has 3 people instead. The hooks are drawn from varied Meta hook angles, not three rewordings of one idea, the strongest goes first, and the body flows on from each of them.
 - Creative Plan has no DATE column, every cell vertically centred, the # column centred.
 - Offer framing decided at the Stage 2 gate (premium versus a named free offer) and premium_lead_magnet set to match.
 - No KPIs anywhere in the Creative Plan, no date in any document header, naming convention correct.
@@ -87,6 +88,7 @@ Fixing the client's file alone is the failure. It fixes one pack and teaches the
 - references/meta-compliance.md: Meta advertising policy pass for all paid creative.
 - references/instagram-research.md: the compulsory Stage 1 Instagram scan (tooling, procedure, what feeds forward).
 - references/premium-positioning.md: premium framing of the lead magnet.
+- references/creative-rollout.md: how many assets a pack gets from the monthly budget, the three-month rollout, 3 hooks per video, picking winners and what goes in each Lian ticket.
 - references/creative-plan-spec.md: the Creative Plan XLSX detailed spec.
 - references/script-guidelines.md: Video Ad Scripts and the Audience Addresser concept.
 - references/vsl-guidelines.md: the VSL five-step formula.

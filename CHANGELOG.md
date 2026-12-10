@@ -2,6 +2,19 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.50.0] - 2026-12-10
+
+### Added
+- build/rollout.py: budget-led creative rollout (Liam). 1 concept per £100 a month (£ equivalent, AU$200 = £100), half video, half static. M1 5 videos and 5 statics, M2 the 2 winning videos with their other 2 hooks plus 3 new statics, M3 the winners at plus 50 percent spend and the last 5 statics. Static pack of 15 with 2 spares and at least one carousel. Scales in proportion with budget.
+- references/creative-rollout.md: the rule, the 3 hooks per video (the interview concept has 3 people instead), how winners are picked (cost per lead with CTR, thumb-stop ratio and hold rate), and what goes in each Lian ticket.
+- Validator rule rollout-counts: a Creative Plan with a ROLLOUT tab must match its budget.
+- evals: rollout counts, currency, carousel, hook count, build and validator checks; evals/cases/rollout_client.json.
+
+### Changed
+- build/asset_tracker.py: a MONTH column on VIDEOS and STATICS, a ROLLOUT tab, and a default ADS cell per video. Refuses a pack that doesn't match the budget (or has no rollout block; set rollout.waived with a reason to opt out).
+- build/video_ad_scripts.py: with a rollout, every scripted video shows its 3 hooks over one body and must have exactly 3.
+- SKILL.md preflight, creative-plan-spec.md, onboarding-orchestrator.md (Lian briefs) and rules.yaml creative_rollout.
+
 ## [0.49.1] - 2026-12-10
 
 ### Changed

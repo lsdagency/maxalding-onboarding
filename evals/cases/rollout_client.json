@@ -1,0 +1,35 @@
+{
+  "client_business_name": "Northfield Strength",
+  "campaign": "Spring Intake",
+  "rollout": {"monthly_budget": 1000, "currency": "GBP"},
+  "videos": [
+    {"concept": "Audience Addresser", "month": "M1", "kind": "script", "on_camera": "Coach", "notes": "Calls out busy parents in their forties"},
+    {"concept": "Incentive", "month": "M1", "kind": "script", "on_camera": "Coach", "notes": "The first session offer and nothing else"},
+    {"concept": "Social Proof (Client Interviews)", "month": "M1", "kind": "interview", "on_camera": "3 clients", "notes": "Same question set with each client"},
+    {"concept": "Problem > Solution", "month": "M1", "kind": "script", "on_camera": "Coach", "notes": "One problem the ICP already has"},
+    {"concept": "Storytelling (Full Voiceover B-Roll)", "month": "M1", "kind": "script", "on_camera": "Voiceover", "notes": "Why the coach started the studio"}
+  ],
+  "statics": [
+    {"concept": "Incentive", "month": "M1", "template": "Price Offer", "headline": "Your first session for £10"},
+    {"concept": "Audience Addresser", "month": "M1", "template": "Audience Addresser", "headline": "Parents in Northfield, this one is for you"},
+    {"concept": "Social Proof", "month": "M1", "template": "Social Proof", "headline": "Five stars from Sarah"},
+    {"concept": "Location", "month": "M1", "template": "Location", "headline": "Looking for a coach in Northfield"},
+    {"concept": "Carousel", "month": "M1", "template": "Carousel", "headline": "What happens in your first session"},
+    {"concept": "Benefits", "month": "M2", "template": "Benefits", "headline": "Stronger in twelve weeks"},
+    {"concept": "Meet the Coach", "month": "M2", "template": "Meet the Coach", "headline": "Meet Tom, your coach"},
+    {"concept": "Problem Solution", "month": "M2", "template": "Problem Solution", "headline": "Short on time, still want results"},
+    {"concept": "Myth Buster", "month": "M3", "template": "Myth Buster", "headline": "You do not need an hour a day"},
+    {"concept": "Text Thread", "month": "M3", "template": "Text Thread", "headline": "When can I start"},
+    {"concept": "First Session", "month": "M3", "template": "First Session", "headline": "Here is how your first session goes"},
+    {"concept": "Big Type", "month": "M3", "template": "Big Type", "headline": "Strength training for busy parents"},
+    {"concept": "Offer Sticker", "month": "M3", "template": "Offer Sticker", "headline": "£10 first session"},
+    {"concept": "Social Proof (Second Review)", "month": "Spare", "template": "Social Proof", "headline": "Five stars from James"},
+    {"concept": "Audience Addresser (Desk Workers)", "month": "Spare", "template": "Audience Addresser", "headline": "Sat at a desk all day"}
+  ],
+  "scripts": {
+    "concepts": [
+      {"name": "Audience Addresser", "hooks": ["Parents in Northfield, this one is for you", "If you sit at a desk all day, listen up", "Did you know twenty minutes is enough to get stronger"], "script": [{"line": "We coach busy parents twice a week."}], "cta": "Tap the button to book your first session."},
+      {"name": "Social Proof (Client Interviews)", "hooks": ["Hi, I'm Sarah"], "script": [{"question": "What made you start?"}], "cta": "Tap the button to book."}
+    ]
+  }
+}

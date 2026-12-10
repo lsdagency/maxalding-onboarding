@@ -201,6 +201,77 @@ def run_other_client_eval():
     return failures
 
 
+def run_rollout_evals():
+    """Budget rollout (Liam, 2026-12-10): 1 concept per 100 GBP, half video,
+    half static, 15-static pack per 5, 3 hooks per video, one carousel."""
+    import copy
+    from build.rollout import counts, plan, check
+
+    failures = []
+    expect = {
+        1000: dict(videos=5, statics_m1=5, static_pack=15, statics_m2_new=3,
+                   statics_m3_new=5, static_spares=2, video_winners=2, static_winners=2),
+        2000: dict(videos=10, statics_m1=10, static_pack=30, statics_m2_new=6,
+                   statics_m3_new=10, static_spares=4, video_winners=4, static_winners=4),
+        300: dict(videos=3, statics_m1=3),
+    }
+    for gbp, want in expect.items():
+        got = counts(gbp)
+        for k, v in want.items():
+            if got[k] != v:
+                failures.append(f"ROLLOUT counts({gbp}) {k} = {got[k]}, expected {v}")
+    if plan({"monthly_budget": 2000, "currency": "AUD"})["videos"] != 5:
+        failures.append("ROLLOUT AU$2,000 should size like £1,000 (5 videos)")
+    try:
+        plan({"monthly_budget": 1500, "currency": "USD"})
+        failures.append("ROLLOUT a currency with no fixed rate should ask for budget_gbp")
+    except ValueError:
+        pass
+
+    case_path = os.path.join(ROOT, "evals", "cases", "rollout_client.json")
+    with open(case_path, "r", encoding="utf-8") as fh:
+        data = json.load(fh)
+    if check(data):
+        failures.append(f"ROLLOUT sample case should match its budget: {check(data)}")
+
+    no_carousel = copy.deepcopy(data)
+    no_carousel["statics"] = [dict(s, concept="Benefits", template="Benefits")
+                              if "Carousel" in s["template"] else s for s in no_carousel["statics"]]
+    if not any("carousel" in p for p in check(no_carousel)):
+        failures.append("ROLLOUT a pack with no carousel should be flagged")
+    one_hook = copy.deepcopy(data)
+    one_hook["scripts"]["concepts"][0]["hooks"] = one_hook["scripts"]["concepts"][0]["hooks"][:1]
+    if not any("hooks" in p for p in check(one_hook)):
+        failures.append("ROLLOUT a video with 1 hook should be flagged")
+    if check({"videos": [], "statics": []}) == []:
+        failures.append("ROLLOUT a pack with no rollout block should be flagged")
+    if check({"rollout": {"waived": "single-offer promo"}}):
+        failures.append("ROLLOUT a waived rollout should pass")
+
+    try:
+        import openpyxl
+    except Exception as exc:
+        print(f"  rollout build eval SKIPPED (missing dependency: {exc})")
+        return failures
+    from build.asset_tracker import build_asset_tracker
+    with tempfile.TemporaryDirectory() as out_dir:
+        path = build_asset_tracker(copy.deepcopy(data), out_dir)
+        result = validate_paths([path])
+        for v in result.errors:
+            failures.append(f"ROLLOUT BUILD [{v.rule}] {v.message} at {v.location}")
+        wb = openpyxl.load_workbook(path)
+        wb["STATICS"]["B16"] = "M3"   # move a spare into month 3
+        wb.save(path)
+        if not any(v.rule == "rollout-counts" for v in validate_paths([path]).errors):
+            failures.append("ROLLOUT validator should flag a static pack that no longer matches the budget")
+        try:
+            build_asset_tracker(no_carousel, out_dir)
+            failures.append("ROLLOUT build should refuse a pack with no carousel")
+        except ValueError:
+            pass
+    return failures
+
+
 def run_version_eval():
     """The plugin has two version strings (plugin.json and rules/rules.yaml).
     They drifted once (rules.yaml sat on 0.9.0 until 0.13.1); this locks them
@@ -231,6 +302,8 @@ def main():
     failures += run_build_eval()
     print("Running other-client eval...")
     failures += run_other_client_eval()
+    print("Running budget rollout evals...")
+    failures += run_rollout_evals()
     print("Running version eval...")
     failures += run_version_eval()
     from evals.edit_evals import run_unit_evals, run_render_eval
