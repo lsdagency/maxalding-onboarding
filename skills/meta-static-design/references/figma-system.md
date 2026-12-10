@@ -12,6 +12,7 @@ How the statics are built in Figma, and the scripts that apply the standard. Use
 Location 17:185, Benefits 17:212 (Photo=Yes/No), Problem Solution 17:228, Social Proof 17:251, Audience Addresser 17:261, Ugly (Text Thread) 17:278, Price Offer 17:289, Photo Top 10:27 (Text=Top/Bottom, Show sticker), Big Type 10:40, Offer Sticker 10:2, First Session 26:46, Myth Buster 26:65 (Myth line 1, Myth line 2, drawn strike rules), Meet the Coach 27:40 (credential chips, quote, name), Carousel Card 27:66 (Cover / Step BL / Step TL / Step BR / Photo / End). Every template has Show CTA and CTA properties.
 
 ## Gotchas
+- Photo Top Size=4:5/9:16, Text=Top renders its Content mid-frame (y623 / y773), not at the top. Use the Audience Addresser layout for text-at-top photo ads until the template is fixed (1 TO 360 instances use it, so check them after any fix). swapComponent keeps position overrides from the old variant, so recreate the instance instead of swapping when the layout differs.
 - A variable-bound paint keeps a stand-in colour that some renders show. Always pass the real colour value when binding. Paint-level opacity on a bound paint is dropped, so put transparency on the layer.
 - Instances can't move or resize their sublayers (relative-transform). Only fills, effects, text, visibility and properties can be overridden. A layout change belongs in the template.
 - Text decoration thickness only applies to underlines. Draw strike rules instead.

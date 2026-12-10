@@ -2,6 +2,12 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.49.0] - 2026-12-10
+
+### Changed
+- skills/meta-static-design static-design-standard.md: Unstoppable Training Studio statics round 2. Offer lines stand out with "for just £X"; not every static carries the offer; Audience Addresser names the audience; Benefit is a real differentiator; Myth Buster truth tied to the audience's life; no review source line; Social Proof with a photo format; Text Thread reply box answers the message above, no "Hi"; sticker padding; formulaic carousel (one card type, fixed line counts, never open on a CTA, benefits carousel); Meet the Coach role line allowed (reverses round 6) with no credential pills; HDR stills tone-mapped.
+- figma-system.md: Photo Top Text=Top renders mid-frame (gotcha), swapComponent keeps position overrides.
+
 ## [0.48.0] - 2026-12-02
 
 ### Added

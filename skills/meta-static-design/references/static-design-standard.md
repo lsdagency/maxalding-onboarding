@@ -1,13 +1,13 @@
 # Maxalding Static Design Standard
 
-What makes a Maxalding Meta static. Every rule below came from Liam's feedback on the 1 TO 360 pilot (rounds 1 to 13, 2026-11-24 to 2026-11-26) unless marked otherwise. Newer feedback in the workspace log wins over this file until it is written in here.
+What makes a Maxalding Meta static. Every rule below came from Liam's feedback on the 1 TO 360 pilot (rounds 1 to 13, 2026-11-24 to 2026-11-26) and the Unstoppable Training Studio set (2026-12-10) unless marked otherwise. Newer feedback in the workspace log wins over this file until it is written in here.
 
 ## 1. The test: feed, not website
 Ask of every layout: "would this look at home in the feed, or on a website?" Liam's first note was "these ads look good as landing page elements but what makes meta best practice?" Website and UI patterns are out:
 - No label kickers or sub-headers over the headline (MEET YOUR COACH, YOUR FIRST SESSION, START HERE, THE PROBLEM / THE FIX, MYTH / TRUTH). "Obvious AI slop."
 - No icon bullets (tick circles, numbered circles). No hairline-rule lists or card panels as a default.
 - No drawn CTA buttons or pills (Meta supplies the button).
-- No logos or brand names on the static (on Meta the profile is the logo). No job-title line on Meet the Coach.
+- No logos or brand names on the static (on Meta the profile is the logo). Exception (Liam, UTS 2026-12-10): Meet the Coach carries a small role line under the name, "Head coach at <studio>", and no credential pills.
 - No review counts (a client may have one review).
 
 Social-first means one idea per frame, big type, the photo doing the work, native formats (notes, text thread, captions), and multi-point content in a carousel or the primary text instead of a list on one graphic.
@@ -53,7 +53,19 @@ Social-first means one idea per frame, big type, the photo doing the work, nativ
 - Location: drawn (imitated) maps labelled with real neighbouring areas, never real map tiles.
 - Audience Addresser: the headline does the addressing (no callout pill).
 - Carousel: a sequence follows the client's real path from the transcript (enquiry, quick chat, first session, the rest of the intro block, the offer close). Fewer cards is fine. No phrase repeats across cards. The copy is gain-led. A swipe cue sits bottom right on the Cover. Cards are focal-aware (Step BL / TL / BR puts the copy in the corner clear of faces).
-- Price Offer only when the client names the price.
+- Price Offer only when the client names the price. The offer line sits over the price without a trailing "for" ("Your first PT session" / £29).
+
+### Added from Unstoppable Training Studio round 2 (2026-12-10)
+- Offer lines stand out and say "for just": "Your first session for just £29", in the display weight at 52 to 60px, the price in the accent on solid backgrounds (white over photos). Put the offer on its own line when it follows another sentence.
+- Not every static carries the offer. Audience Addresser drops it.
+- Audience Addresser names the audience in the headline ("Kingston mums, this hour is just for you"). A line about the benefit to "you" is not a call-out.
+- Benefit = a differentiator only this business has (e.g. never more than two sessions at once), never a trait every PT has ("your coach shows you what to do").
+- Myth Buster truth lines tie to the audience's own life ("keeping up with the kids gets a lot easier"), never "energy for everything else".
+- Social Proof shows no source line (no "Website review" or "Google review"). Social Proof with a photo is its own format: the reviewer's real face, quote as the headline, name as the support. Check the client's review photos are real (Squarespace testimonial images are often template stock); otherwise ask for the reviewer's photo with their consent and mark the slot as a placeholder.
+- Text Thread: the reply box answers the message above it in the viewer's voice and never opens with "Hi". One line in the box.
+- Offer Sticker: at least 50px of padding between the sticker type and the burst edge; check the face is clear of the sticker on BOTH sizes.
+- Carousel placement is formulaic: every step card uses the same type (Step BL), with a 2-line headline and a 2-line support (about 50 characters), so the number and copy sit at the same height on every card. Never open on a CTA step ("leave your details"). A benefits carousel lists the key reasons to choose the business, then the offer close.
+- Meet the Coach can use a still from the coach's own video. iPhone footage is often HLG HDR, so tone-map to SDR when extracting (ffmpeg zscale + tonemap=hable) or the still comes out washed.
 
 ## 7. Copy
 - From the approved Creative Plan and ad copy. Every line goes through the copy validator.
