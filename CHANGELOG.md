@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.49.1] - 2026-12-10
+
+### Changed
+- static-design-standard.md: UTS statics round 3. No copy over in-photo signage, head check on both sizes, human phrasing examples, Meet the Coach 9:16 quote below the face. figma-system.md: bottom-align the Meet the Coach 9:16 Content.
+
 ## [0.49.0] - 2026-12-10
 
 ### Changed

@@ -65,6 +65,10 @@ Social-first means one idea per frame, big type, the photo doing the work, nativ
 - Text Thread: the reply box answers the message above it in the viewer's voice and never opens with "Hi". One line in the box.
 - Offer Sticker: at least 50px of padding between the sticker type and the burst edge; check the face is clear of the sticker on BOTH sizes.
 - Carousel placement is formulaic: every step card uses the same type (Step BL), with a 2-line headline and a 2-line support (about 50 characters), so the number and copy sit at the same height on every card. Never open on a CTA step ("leave your details"). A benefits carousel lists the key reasons to choose the business, then the offer close.
+- Text never sits over text or logos inside the photo (shop signs, window graphics, branded walls). Measure where the signage sits in the photo and crop so the copy lands on clear wall, sky or floor.
+- Check heads on BOTH sizes: a 4:5 crop can cut the top of a head that the 9:16 shows whole.
+- Phrase like a person says it: "Mums in Kingston" (not "Kingston mums"), "so you won't have to wait" (not "so you won't wait"), "Start your year the right way".
+- Meet the Coach 9:16: the quote sits below the coach's face. Bottom-align the Content frame if the face is in the top third.
 - Meet the Coach can use a still from the coach's own video. iPhone footage is often HLG HDR, so tone-map to SDR when extracting (ffmpeg zscale + tonemap=hable) or the still comes out washed.
 
 ## 7. Copy
