@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.50.2] - 2026-12-11
+
+### Changed
+- script-guidelines.md: hooks must hold for the whole run (no dated lines like a late Christmas present in a January ad), never hand the viewer the coach's space ("it's all yours"), never invent a worry the viewer doesn't have ("nobody's watching you"), and a seasonal Myth Buster uses the belief of that moment (January: resolutions and quitting). From Liam's two hook rounds on the NSF Personal Training New Year Refresh.
+
 ## [0.50.1] - 2026-12-11
 
 ### Changed
