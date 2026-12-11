@@ -4,6 +4,7 @@ When the creative pack has passed the QA gate and the user asks for the message 
 
 ## How to use it
 - Copy the template exactly. Do not rewrite it, shorten it, add a sales line or change the price. The only edits allowed are the ones listed here.
+- Always open with the client's first name on its own line, "Hi [first name],", then the template. Liam, 2026-12-11 (NSF Personal Training): "why do you never start with 'Hi X'?" This applies to the email, the WhatsApp version and any short nudge.
 - The pack link: where the pack is shared as a Drive folder rather than attached, change the first line to "Please find your ad scripts and creative pack here: [PACK DRIVE LINK]". Ask the user for the link if it was not given.
 - Client asks (missing assets, reviews, venue names, a privacy policy link and so on) are NOT part of this message. If the user wants them sent too, draft them as a separate short follow-up, and ask softly: only what is genuinely needed, no consequences attached, no long shopping list.
 - If the client has ALREADY booked the professional content session, the two options no longer make sense. Do not send the template as is. Tell the user and ask what they want instead.
@@ -12,6 +13,8 @@ When the creative pack has passed the QA gate and the user asks for the message 
 - Agency writing rules apply to anything around the template: no em dashes, no exclamation marks, no ellipses. The template already complies.
 
 ## Template
+
+Hi [first name],
 
 Please find your ad scripts attached. There are two ways to get them filmed.
 

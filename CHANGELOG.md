@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.50.3] - 2026-12-11
+
+### Changed
+- handover-email.md: every handover message opens with "Hi [first name]," (email, WhatsApp and nudges). The template now starts with it. From Liam on the NSF Personal Training refresh handover.
+
 ## [0.50.2] - 2026-12-11
 
 ### Changed
