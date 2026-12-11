@@ -32,6 +32,7 @@ Social-first means one idea per frame, big type, the photo doing the work, nativ
 ## 4. Photos, scrims and contrast
 - Lift dark phone photos: exposure +0.3, shadows +0.35, highlights -0.1, contrast +0.05.
 - The scrim (dark gradient) sits behind the text block only, never the whole frame. It starts about 300px above the first line at 0%, rises to about 60% just above the first line, and holds under the text. On 9:16 it fades to about 25% below the CTA, so the photo fills the Reels zone. Round 13: "too dark and filled with too much black space" at 86 to 94%, then "still a bit too dark" at 80%. 60% was signed off.
+- The 60% rule covers every template, carousel cards included. Check the scrim a template ships with before using it: the carousel number cards came in at 80 to 94% and Liam flagged them as too dark again (UTS, Dec-11). The cover is the one exception, where the headline band can go darker to clear in-photo signage, but the rest of the photo stays light. When a photo is mostly dark, reframe the crop to the action (people training), not the ceiling or the aircon.
 - Every line of text over a photo carries a soft shadow: black 45% blur 28 offset y2, plus black 30% blur 6 offset y1. This keeps white type readable on light clothing without darkening the image. It must not read as an outline or a box.
 - Support text at full opacity.
 - Faces never under text, the sticker or the CTA. Mirror or recrop the photo when they are.

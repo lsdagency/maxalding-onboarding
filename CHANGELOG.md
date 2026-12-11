@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.50.1] - 2026-12-11
+
+### Changed
+- static-design-standard: the 60% scrim peak applies to carousel cards too; check a template's built-in scrim before use; reframe dark photos to the action (UTS carousel, Liam Dec-11).
+
 ## [0.50.0] - 2026-12-10
 
 ### Added
