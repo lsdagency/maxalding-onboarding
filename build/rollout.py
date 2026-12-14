@@ -33,6 +33,11 @@ The client data carries:
     "rollout": {"monthly_budget": 2000, "currency": "AUD"}         # = 1,000 GBP
     "rollout": {"monthly_budget": 1500, "currency": "USD", "budget_gbp": 1150}
     "rollout": {"waived": "single-offer promo, Liam agreed 2026-12-12"}
+    "rollout": {"currency": "GBP", "sites": {"Feltham": 1000, "Camberley": 500}}
+
+Multi-site (Liam, 2026-12-14, Relentless Generation): one Creative Plan holds
+every site's plan, but each site keeps its own budget and is sized on it. Every
+video and static carries "site", and the counts are checked site by site.
 
     from build.rollout import plan, check
     p = plan(data["rollout"])
@@ -73,7 +78,20 @@ def active(data) -> bool:
     return bool(r) and not waived(r)
 
 
+def site_budgets(rollout) -> dict:
+    """{site: monthly budget} for a multi-site rollout, otherwise {}."""
+    return dict((rollout or {}).get("sites") or {})
+
+
+def site_rollout(rollout, site) -> dict:
+    """The single-site rollout for one site of a multi-site rollout."""
+    return {"monthly_budget": site_budgets(rollout)[site],
+            "currency": rollout.get("currency", "GBP")}
+
+
 def budget_gbp(rollout) -> float:
+    if site_budgets(rollout):
+        return sum(budget_gbp(site_rollout(rollout, s)) for s in site_budgets(rollout))
     if rollout.get("budget_gbp") is not None:
         return float(rollout["budget_gbp"])
     currency = str(rollout.get("currency", "GBP")).upper()
@@ -146,6 +164,25 @@ def _is_carousel(static) -> bool:
     return CAROUSEL_WORD in text
 
 
+def _check_counts(videos, statics, c, tag) -> list:
+    problems = []
+    m1 = [x for x in videos if str(x.get("month", "M1")) == "M1"]
+    if len(m1) != c["videos"]:
+        problems.append(f"{tag}{len(m1)} month-1 video concepts, the budget calls for {c['videos']}")
+    want = {"M1": c["statics_m1"], "M2": c["statics_m2_new"],
+            "M3": c["statics_m3_new"], "Spare": c["static_spares"]}
+    for month, n in want.items():
+        got = len([x for x in statics if str(x.get("month", "")) == month])
+        if got != n:
+            problems.append(f"{tag}{got} statics marked {month}, the budget calls for {n}")
+    unplaced = [x.get("concept", "?") for x in statics if str(x.get("month", "")) not in MONTHS + ["Extra"]]
+    if unplaced:
+        problems.append(f"{tag}statics with no month (M1, M2, M3 or Spare): " + ", ".join(unplaced))
+    if statics and not any(_is_carousel(x) for x in statics):
+        problems.append(f"{tag}the static pack has no carousel")
+    return problems
+
+
 def check(data) -> list:
     """Problems with a pack against its budget. Empty list means it matches."""
     r = data.get("rollout")
@@ -153,23 +190,19 @@ def check(data) -> list:
         return ["rollout is missing: set rollout.monthly_budget and currency (or rollout.waived with a reason)"]
     if waived(r):
         return []
-    c = plan(r)
     problems = []
-    videos = [x for x in data.get("videos", []) if str(x.get("month", "M1")) == "M1"]
-    if len(videos) != c["videos"]:
-        problems.append(f"{len(videos)} month-1 video concepts, the budget calls for {c['videos']}")
-    statics = data.get("statics", [])
-    want = {"M1": c["statics_m1"], "M2": c["statics_m2_new"],
-            "M3": c["statics_m3_new"], "Spare": c["static_spares"]}
-    for month, n in want.items():
-        got = len([x for x in statics if str(x.get("month", "")) == month])
-        if got != n:
-            problems.append(f"{got} statics marked {month}, the budget calls for {n}")
-    unplaced = [x.get("concept", "?") for x in statics if str(x.get("month", "")) not in MONTHS + ["Extra"]]
-    if unplaced:
-        problems.append("statics with no month (M1, M2, M3 or Spare): " + ", ".join(unplaced))
-    if statics and not any(_is_carousel(x) for x in statics):
-        problems.append("the static pack has no carousel")
+    all_videos, all_statics = data.get("videos", []), data.get("statics", [])
+    sites = site_budgets(r)
+    if sites:
+        stray = sorted({str(x.get("site", "")) for x in all_videos + all_statics} - set(sites))
+        if stray:
+            problems.append(f"rows marked with a site that has no budget in rollout.sites: {', '.join(stray)}")
+        for site in sites:
+            problems += _check_counts([x for x in all_videos if x.get("site") == site],
+                                      [x for x in all_statics if x.get("site") == site],
+                                      plan(site_rollout(r, site)), f"{site}: ")
+    else:
+        problems += _check_counts(all_videos, all_statics, plan(r), "")
     for concept in data.get("scripts", {}).get("concepts", []):
         if concept.get("organic") or concept.get("kind") in ("brief", "organic"):
             continue

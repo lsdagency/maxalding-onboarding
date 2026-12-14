@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.51.1] - 2026-12-14
+
+### Changed
+- Multi-site Creative Plans keep budgets split: rollout {"currency", "sites": {name: monthly budget}} sizes each site on its own budget inside one workbook. rollout.check, the ROLLOUT tab (a block per site, with a "BUDGET (GBP EQUIVALENT): <site>" row) and the validator's rollout-counts rule all count site by site using the SITE column. Rows marked with a site that has no budget are an error. Replaces 0.51.0's combined-budget sizing, per Liam ("keep the budgets split, all I meant is put both plans into one").
+
 ## [0.51.0] - 2026-12-14
 
 ### Added

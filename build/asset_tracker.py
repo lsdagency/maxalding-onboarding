@@ -15,9 +15,9 @@ data["videos"]:  [{"concept", "month" (M1 | Extra), "kind" (script | interview),
                    "on_camera", "ads", "filmed" (To film | Filmed | Not needed), "notes"}]
 data["statics"]: [{"concept", "month" (M1 | M2 | M3 | Spare | Extra), "template",
                    "headline", "photo", "notes"}]
-Multi-site clients: give any video or static a "site" (e.g. "Feltham", "Both") and
-both sheets get a SITE column after MONTH; data["sites"] ({name: budget and venue})
-adds a SITES row to ROLLOUT. One plan for the whole budget, each row
+Multi-site clients: rollout {"currency", "sites": {name: monthly budget}} and a "site"
+on every video and static. Both sheets get a SITE column after MONTH, and ROLLOUT shows
+each site's plan on its own budget. One workbook, budgets kept split (Liam, 2026-12-14). One plan for the whole budget, each row
 marked with the site it runs for (Liam, 2026-12-14, Relentless Generation).
 
     from build.asset_tracker import build_asset_tracker
@@ -92,19 +92,30 @@ def _sheet(ws, columns, widths, rows, status_options, extra_dropdowns=()):
         T.add_dropdown(ws, f"{col}2:{col}{last}", options)
 
 
-def _rollout_sheet(wb, rollout, sites=None):
-    ws = wb.create_sheet("ROLLOUT")
-    T.set_column_widths(ws, {"A": 26, "B": 90})
-    p = R.plan(rollout)
-    rows = [
+def _plan_rows(p, site=None):
+    label = f"{BUDGET_LABEL}: {site}" if site else BUDGET_LABEL
+    return [
         ("MONTHLY BUDGET", R.money(p["monthly_budget"], p["currency"])),
-        (BUDGET_LABEL, p["budget_gbp"]),
+        (label, p["budget_gbp"]),
         ("CONCEPTS", f"{p['concepts']} ({p['videos']} video, {p['statics_m1']} static), "
                      f"1 per £{R.CONCEPT_GBP} a month"),
-        ("VIDEO HOOKS", f"Every video concept is briefed and filmed with {R.HOOKS_PER_VIDEO} hooks. "
-                        "The interview concept films 3 different people instead"),
         ("STATIC PACK", f"{p['static_pack']} statics, at least one a carousel"),
-    ] + ([("SITES", "\n".join(f"{k}: {v}" for k, v in sites.items()))] if sites else []) + p["months"]
+    ] + p["months"]
+
+
+def _rollout_sheet(wb, rollout):
+    ws = wb.create_sheet("ROLLOUT")
+    T.set_column_widths(ws, {"A": 26, "B": 90})
+    hooks = ("VIDEO HOOKS", f"Every video concept is briefed and filmed with {R.HOOKS_PER_VIDEO} hooks. "
+                            "The interview concept films 3 different people instead")
+    sites = R.site_budgets(rollout)
+    if sites:
+        rows = [hooks]
+        for site in sites:
+            rows += [(site.upper(), "Its own budget and its own plan. SITE on VIDEOS and STATICS says which rows")]
+            rows += _plan_rows(R.plan(R.site_rollout(rollout, site)), site)
+    else:
+        rows = [hooks] + _plan_rows(R.plan(rollout))
     for i, name in enumerate(["ROLLOUT", ""], start=1):
         T.plan_align(ws.cell(row=1, column=i, value=name), i, header=True)
     ws.row_dimensions[1].height = T.XLSX_MIN_ROW_HEIGHT
@@ -144,7 +155,7 @@ def build_asset_tracker(data, out_dir):
            extra_dropdowns=[("MONTH", STATIC_MONTHS)])
 
     if R.active(data):
-        _rollout_sheet(wb, data["rollout"], data.get("sites"))
+        _rollout_sheet(wb, data["rollout"])
 
     path = os.path.join(out_dir, T.deliverable_filename(
         data["client_business_name"], "Creative Plan", campaign=data.get("campaign")))

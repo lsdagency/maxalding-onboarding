@@ -364,14 +364,15 @@ def check_rollout(path) -> list:
         from build.asset_tracker import BUDGET_LABEL
     except Exception:
         return []
-    gbp = None
+    gbp, sites = None, {}
     for row in wb["ROLLOUT"].iter_rows(values_only=True):
         if row and row[0] == BUDGET_LABEL:
             gbp = row[1]
-    if not isinstance(gbp, (int, float)):
+        elif row and str(row[0] or "").startswith(BUDGET_LABEL + ": "):
+            sites[str(row[0])[len(BUDGET_LABEL) + 2:]] = row[1]
+    if not sites and not isinstance(gbp, (int, float)):
         return [Violation(rule="rollout-counts", severity="error", location=f"{path}:ROLLOUT",
                           message=f"ROLLOUT tab has no numeric {BUDGET_LABEL} row", snippet="")]
-    want = counts(float(gbp))
 
     def rows(name):
         it = wb[name].iter_rows(values_only=True)
@@ -384,23 +385,33 @@ def check_rollout(path) -> list:
         found.append(Violation(rule="rollout-counts", severity="error",
                                location=f"{path}", message=msg, snippet=""))
 
-    videos = [r for r in rows("VIDEOS") if str(r.get("MONTH") or "M1") == "M1"]
+    all_videos, all_statics = rows("VIDEOS"), rows("STATICS")
+    groups = ([(f"{s}: ", float(b), [r for r in all_videos if r.get("SITE") == s],
+                [r for r in all_statics if r.get("SITE") == s]) for s, b in sites.items()]
+              if sites else [("", float(gbp), all_videos, all_statics)])
+    for tag, budget, v_rows, s_rows in groups:
+        _rollout_group(tag, budget, v_rows, s_rows, flag)
+    return found
+
+
+def _rollout_group(tag, gbp, v_rows, statics, flag):
+    from build.rollout import counts, CAROUSEL_WORD
+    want = counts(gbp)
+    videos = [r for r in v_rows if str(r.get("MONTH") or "M1") == "M1"]
     if len(videos) != want["videos"]:
-        flag(f"{len(videos)} month-1 video concepts; a budget of £{gbp:,.0f} calls for {want['videos']} "
+        flag(f"{tag}{len(videos)} month-1 video concepts; a budget of £{gbp:,.0f} calls for {want['videos']} "
              "(1 concept per £100, half video)")
-    statics = rows("STATICS")
     targets = {"M1": want["statics_m1"], "M2": want["statics_m2_new"],
                "M3": want["statics_m3_new"], "Spare": want["static_spares"]}
     for month, n in targets.items():
         got = len([r for r in statics if str(r.get("MONTH") or "") == month])
         if got != n:
-            flag(f"{got} statics marked {month}; a budget of £{gbp:,.0f} calls for {n} "
+            flag(f"{tag}{got} statics marked {month}; a budget of £{gbp:,.0f} calls for {n} "
                  f"(pack of {want['static_pack']}: {want['statics_m1']} M1, {want['statics_m2_new']} M2, "
                  f"{want['statics_m3_new']} M3, {want['static_spares']} spare)")
     if statics and not any(CAROUSEL_WORD in f"{r.get('CONCEPT') or ''} {r.get('FIGMA TEMPLATE') or ''}".lower()
                            for r in statics):
-        flag("the static pack has no carousel; at least one static is a carousel")
-    return found
+        flag(f"{tag}the static pack has no carousel; at least one static is a carousel")
 
 
 def scan_file(path: str, check_names: bool = True) -> list:

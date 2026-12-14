@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.51.0"
+version: "0.51.1"
 
 banned_characters:
   - id: em-dash
@@ -136,7 +136,7 @@ offer_and_condition_hooks:
   source: "Liam, 2026-12-14 (Relentless Generation New Year Refresh hooks)."
 
 multi_site_plan:
-  rule: "A client running several sites gets ONE Creative Plan sized on the combined budget, every video and static marked with its site (or Both, one design with a version per site). Never a plan per site."
+  rule: "A client running several sites gets ONE Creative Plan workbook holding every site's plan. Budgets stay split: each site is sized on its own budget (rollout.sites), and every video and static is marked with its site. Never a separate workbook per site, never one plan sized on the combined budget."
   source: "Liam, 2026-12-14 (Relentless Generation, Feltham + Camberley)."
 
 copy_timing:
