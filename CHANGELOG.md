@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.50.4] - 2026-12-14
+
+### Changed
+- script-guidelines.md and rules.yaml offer_and_condition_hooks: a low front-end price reads as a trial in the hook itself; name the category in the offer line ("their own football coach"); weather and other conditions are future tense; performance data picks the leading hook but never narrows the audience ("parents", not "dads"); the Myth Buster states the belief really held, then turns it. From Liam on the Relentless Generation New Year Refresh hooks.
+
 ## [0.50.3] - 2026-12-11
 
 ### Changed
