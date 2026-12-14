@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.50.4"
+version: "0.51.0"
 
 banned_characters:
   - id: em-dash
@@ -134,6 +134,10 @@ coach_skills_and_rework:
 offer_and_condition_hooks:
   rule: "A low front-end price reads as a trial (try, first session, trial session), with the ongoing price in the middle. Name the category in the offer line (their own football coach). Conditions that may not hold when the ad is seen (weather, busyness) are future tense. Performance data picks which hook leads, never narrows who it speaks to."
   source: "Liam, 2026-12-14 (Relentless Generation New Year Refresh hooks)."
+
+multi_site_plan:
+  rule: "A client running several sites gets ONE Creative Plan sized on the combined budget, every video and static marked with its site (or Both, one design with a version per site). Never a plan per site."
+  source: "Liam, 2026-12-14 (Relentless Generation, Feltham + Camberley)."
 
 copy_timing:
   rule: "At onboarding the client gets the Video Ad Scripts and the Creative Plan (plus CRM Automation). Meta Ad Copy and Meta Lead Form Copy are held until the finished ads come back, then written against the delivered creative and shared. List both in skip_deliverables in the onboarding data file."

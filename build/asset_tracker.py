@@ -15,6 +15,10 @@ data["videos"]:  [{"concept", "month" (M1 | Extra), "kind" (script | interview),
                    "on_camera", "ads", "filmed" (To film | Filmed | Not needed), "notes"}]
 data["statics"]: [{"concept", "month" (M1 | M2 | M3 | Spare | Extra), "template",
                    "headline", "photo", "notes"}]
+Multi-site clients: give any video or static a "site" (e.g. "Feltham", "Both") and
+both sheets get a SITE column after MONTH; data["sites"] ({name: budget and venue})
+adds a SITES row to ROLLOUT. One plan for the whole budget, each row
+marked with the site it runs for (Liam, 2026-12-14, Relentless Generation).
 
     from build.asset_tracker import build_asset_tracker
     build_asset_tracker(data, out_dir)
@@ -53,7 +57,25 @@ def _default_ads(video):
     return f"{R.HOOKS_PER_VIDEO} hooks. Hook 1 runs in M1, Hooks 2 and 3 in M2 if it wins"
 
 
-def _sheet(ws, columns, widths, rows, status_col, status_options, extra_dropdowns=()):
+def _letter(i):
+    from openpyxl.utils import get_column_letter
+    return get_column_letter(i)
+
+
+def _with_site(columns, widths, rows, items):
+    """Insert a SITE column after MONTH when any row names a site."""
+    if not any(x.get("site") for x in items):
+        return columns, widths, rows
+    named = {name: widths[_letter(i)] for i, name in enumerate(columns, start=1)}
+    named["SITE"] = 14
+    cols = columns[:2] + ["SITE"] + columns[2:]
+    new_widths = {_letter(i): named[name] for i, name in enumerate(cols, start=1)}
+    new_rows = [r[:1] + [x.get("site", "")] + r[1:] for r, x in zip(rows, items)]
+    return cols, new_widths, new_rows
+
+
+def _sheet(ws, columns, widths, rows, status_options, extra_dropdowns=()):
+    """extra_dropdowns: (column name, options). STATUS gets status_options."""
     T.set_column_widths(ws, widths)
     for i, name in enumerate(columns, start=1):
         T.plan_align(ws.cell(row=1, column=i, value=name), i, header=True)
@@ -65,12 +87,12 @@ def _sheet(ws, columns, widths, rows, status_col, status_options, extra_dropdown
             T.plan_align(ws.cell(row=r, column=c, value=value), c)
         ws.row_dimensions[r].height = ROW_HEIGHT
     last = max(len(rows) + 1, 2)
-    T.add_dropdown(ws, f"{status_col}2:{status_col}{last}", status_options)
-    for col, options in extra_dropdowns:
+    for name, options in [("STATUS", status_options)] + list(extra_dropdowns):
+        col = _letter(columns.index(name) + 1)
         T.add_dropdown(ws, f"{col}2:{col}{last}", options)
 
 
-def _rollout_sheet(wb, rollout):
+def _rollout_sheet(wb, rollout, sites=None):
     ws = wb.create_sheet("ROLLOUT")
     T.set_column_widths(ws, {"A": 26, "B": 90})
     p = R.plan(rollout)
@@ -82,7 +104,7 @@ def _rollout_sheet(wb, rollout):
         ("VIDEO HOOKS", f"Every video concept is briefed and filmed with {R.HOOKS_PER_VIDEO} hooks. "
                         "The interview concept films 3 different people instead"),
         ("STATIC PACK", f"{p['static_pack']} statics, at least one a carousel"),
-    ] + p["months"]
+    ] + ([("SITES", "\n".join(f"{k}: {v}" for k, v in sites.items()))] if sites else []) + p["months"]
     for i, name in enumerate(["ROLLOUT", ""], start=1):
         T.plan_align(ws.cell(row=1, column=i, value=name), i, header=True)
     ws.row_dimensions[1].height = T.XLSX_MIN_ROW_HEIGHT
@@ -109,18 +131,20 @@ def build_asset_tracker(data, out_dir):
                    v.get("ads") or _default_ads(v),
                    v.get("filmed", "To film"), v.get("status", "Briefed"), "", v.get("notes", "")]
                   for v in data.get("videos", [])]
-    _sheet(ws, VIDEO_COLUMNS, VIDEO_WIDTHS, video_rows, "G", VIDEO_STATUS,
-           extra_dropdowns=[("F", FILMED_OPTIONS), ("B", VIDEO_MONTHS)])
+    cols, widths, video_rows = _with_site(VIDEO_COLUMNS, VIDEO_WIDTHS, video_rows, data.get("videos", []))
+    _sheet(ws, cols, widths, video_rows, VIDEO_STATUS,
+           extra_dropdowns=[("FILMED", FILMED_OPTIONS), ("MONTH", VIDEO_MONTHS)])
 
     ws2 = wb.create_sheet("STATICS")
     static_rows = [[s.get("month", ""), s["concept"], s.get("template", ""), s.get("headline", ""),
                     s.get("photo", ""), s.get("status", "Briefed"), "", s.get("notes", "")]
                    for s in data.get("statics", [])]
-    _sheet(ws2, STATIC_COLUMNS, STATIC_WIDTHS, static_rows, "G", STATIC_STATUS,
-           extra_dropdowns=[("B", STATIC_MONTHS)])
+    cols, widths, static_rows = _with_site(STATIC_COLUMNS, STATIC_WIDTHS, static_rows, data.get("statics", []))
+    _sheet(ws2, cols, widths, static_rows, STATIC_STATUS,
+           extra_dropdowns=[("MONTH", STATIC_MONTHS)])
 
     if R.active(data):
-        _rollout_sheet(wb, data["rollout"])
+        _rollout_sheet(wb, data["rollout"], data.get("sites"))
 
     path = os.path.join(out_dir, T.deliverable_filename(
         data["client_business_name"], "Creative Plan", campaign=data.get("campaign")))

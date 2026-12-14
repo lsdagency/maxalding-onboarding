@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.51.0] - 2026-12-14
+
+### Added
+- asset_tracker: optional "site" on any video or static adds a SITE column after MONTH on both sheets, and data["sites"] adds a SITES row to ROLLOUT. A multi-site client gets one Creative Plan sized on the combined budget, each row marked Feltham, Camberley or Both, instead of a plan per site. Dropdowns are now placed by column name. From Liam on the Relentless Generation New Year Refresh.
+
 ## [0.50.4] - 2026-12-14
 
 ### Changed
