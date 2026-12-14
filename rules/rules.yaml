@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.51.1"
+version: "0.51.2"
 
 banned_characters:
   - id: em-dash
@@ -132,7 +132,7 @@ coach_skills_and_rework:
   source: "Liam, 2026-11-20 (CSS PER-FIT): it sounds so AI, it needs more detail about what's actually included, don't discredit Charlie; we can't film client sessions; how do the statics relate to the feedback."
 
 offer_and_condition_hooks:
-  rule: "A low front-end price reads as a trial (try, first session, trial session), with the ongoing price in the middle. Name the category in the offer line (their own football coach). Conditions that may not hold when the ad is seen (weather, busyness) are future tense. Performance data picks which hook leads, never narrows who it speaks to."
+  rule: "A low front-end price reads as a trial (try, first session, trial session) in the hook. The ongoing price and how the trial fee is credited stay off the video ads. Name the category in the offer line (their own football coach). Conditions that may not hold when the ad is seen (weather, busyness) are future tense. Performance data picks which hook leads, never narrows who it speaks to. When a problem's cause is obvious, swap the why beat for how it feels."
   source: "Liam, 2026-12-14 (Relentless Generation New Year Refresh hooks)."
 
 multi_site_plan:

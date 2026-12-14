@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.51.2] - 2026-12-14
+
+### Changed
+- Video ads keep the ongoing price and trial-fee crediting off (corrects 0.50.4, which put the ongoing price in the middle). Five-beat problem videos may swap "why it keeps happening" for "how it feels" when the cause is obvious. Whole-session filming is asked for once: a Live Session page replaces a separate "Filming your sessions" page. script-guidelines.md and rules.yaml offer_and_condition_hooks. From Liam on the Relentless Generation New Year Refresh.
+
 ## [0.51.1] - 2026-12-14
 
 ### Changed
