@@ -25,6 +25,9 @@ One AD COPY spreadsheet, built with the deterministic build module. Never a chat
 - **Structure follows how the ads run (Feedback 2026-10-26, Oliver Bird).** Every VIDEO gets its own concept row with 5 post copy variations, written against that video. ALL the statics share ONE concept row of 5 posts, named "Statics (Dynamic Ad)", because the statics run together as one dynamic ad and Meta pairs any post with any image. So every statics post must make sense above every static in the set: never name one static's subject (a single review, the map, one offer line). Videos first, in tracker order, then the statics row. Existing-post ads need no post copy, they run with their own caption. A hook test is still one video, so its variants share one set of 5. Name each video row after the video ("Problem > Solution (Video)").
 - A HOOK TEST is ONE concept. When the ads are variants of one video that differ only in their opening hook, write ONE shared set for the whole test: 5 posts, the 5 headlines and 1 description, used on every variant, so the hook stays the only variable. Never write per-variant post copy for a hook test (Fisica Incentive Hook Test, 2026-09-28).
 - 5 post copy variations per concept.
+- **A carousel is its own format (Liam, 2026-12-16, Unstoppable Training Studio).** It gets its 5 posts like any ad, plus a headline for EVERY tile, 30 characters max, written to sit under that tile's image and add to it rather than repeat it. Put them in the concept as `"cards": [{"card": "1 Cover", "headline": "..."}, ...]`; the builder adds a CAROUSEL CARDS block and the QA gate checks the 30 limit. A carousel row without cards fails the build. The shared HEADLINES block does not apply to a carousel.
+- **Never name the ad format in the copy.** No "carousel", "swipe through", "this ad", "these slides": the audience doesn't know or care what the format is called. Say what they get.
+- **Statics are only a dynamic ad when Liam says so.** When a rollout launches a subset of the pack, each launched static gets its own row of 5 posts (Unstoppable Training Studio, 2026-12-16).
 - One shared block of 5 headlines and one shared description that cover all concepts.
 - CHARS is a live `=LEN()` formula on every copy cell. Never hardcode a count.
 
@@ -104,6 +107,7 @@ This list is mirrored from `../client-onboarding/references/creative-plan-spec.m
     [ ] Lengths measured: longest minus shortest at least 45, at least one post 50 or under,
         a couple in the 105 to 125 band.
     [ ] Headlines: exactly 5, one audience addresser, one offer, all 40 or under.
+    [ ] Every carousel has a headline per tile, 30 or under, and no copy names the format.
     [ ] Description: one, 25 or under, uses the tagline, does not repeat the offer.
     [ ] Physical format correct for this client (an outdoor or online client never gets
         "come inside", "through our doors" or "on the gym floor"), and any seasonal angle

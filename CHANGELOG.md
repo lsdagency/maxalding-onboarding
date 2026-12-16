@@ -2,6 +2,14 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.52.0] - 2026-12-16
+
+### Added
+- Carousel ad copy: a concept can carry `cards` (one headline per tile, 30 max). build/creative_plan.py writes a CAROUSEL CARDS block with live =LEN; build/ad_copy.py refuses a carousel row without cards; the validator tags tile headlines as card_headline with a 30 character limit. Evals cover the limit, the build error and the built file (Liam, Unstoppable Training Studio).
+
+### Changed
+- meta-ad-copy skill: never name the ad format in copy ("carousel", "swipe"); statics get one row each unless Liam says the set runs as a dynamic ad.
+
 ## [0.51.2] - 2026-12-14
 
 ### Changed

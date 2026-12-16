@@ -221,6 +221,8 @@ INDOOR_BUSINESS_FORMATS = {
 POST_COPY_MAX = 125
 HEADLINE_MAX = 40
 DESCRIPTION_MAX = 25
+# Carousel card headline, one per tile (Liam 2026-12-16, Unstoppable Training Studio).
+CARD_HEADLINE_MAX = 30
 
 # ---------------------------------------------------------------------------
 # Post copy length VARIANCE (Feedback 2026-08-06, Kure by Konrad)

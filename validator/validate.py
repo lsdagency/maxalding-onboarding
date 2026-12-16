@@ -180,6 +180,17 @@ def scan_xlsx(path: str) -> list:
                     continue
                 label = v.strip().lower()
                 target = None
+                if label.startswith("carousel cards"):
+                    # Tile headlines sit in the POST COPY column, rows below the
+                    # label, until a blank row (Liam 2026-12-16).
+                    rr = r + 1
+                    while rr <= ws.max_row:
+                        nv = ws.cell(row=rr, column=c + 1).value
+                        if not (isinstance(nv, str) and nv.strip()):
+                            break
+                        overrides[(rr, c + 1)] = ("kind", "card_headline")
+                        rr += 1
+                    continue
                 if label in ("headline", "headlines"):
                     target = "headline"
                 elif label in ("description", "descriptions"):

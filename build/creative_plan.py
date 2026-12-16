@@ -249,6 +249,29 @@ def _build_ad_copy(wb, data):
     ws.cell(row=row, column=4, value=f"=LEN(B{row})")
     T.style_body_cell(ws.cell(row=row, column=2))
     T.style_body_cell(ws.cell(row=row, column=4))
+
+    # CAROUSEL CARDS (Liam, 2026-12-16, Unstoppable Training Studio): a carousel
+    # ad carries one headline per tile (30 max) instead of the shared headlines.
+    # One block per carousel concept: tile number, tile, headline, live LEN.
+    for block in ad.get("concepts", []):
+        cards = block.get("cards") or []
+        if not cards:
+            continue
+        row += 2
+        lcell = ws.cell(row=row, column=2, value=f"CAROUSEL CARDS: {block.get('concept', '')}")
+        T.style_body_cell(lcell)
+        lcell.font = T.xlsx_font(bold=True)
+        ws.cell(row=row, column=3, value=None)
+        row += 1
+        for i, card in enumerate(cards, start=1):
+            ws.cell(row=row, column=1, value=i)
+            ws.cell(row=row, column=2, value=card.get("card", f"Tile {i}"))
+            ws.cell(row=row, column=3, value=card.get("headline", ""))
+            ws.cell(row=row, column=4, value=f"=LEN(C{row})")
+            for c in range(1, 5):
+                T.style_body_cell(ws.cell(row=row, column=c))
+            ws.row_dimensions[row].height = T.XLSX_MIN_ROW_HEIGHT
+            row += 1
     return ws
 
 

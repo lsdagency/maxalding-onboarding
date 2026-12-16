@@ -21,6 +21,8 @@ Input JSON shape:
   "ad_copy": {
     "concepts": [
       {"concept": "Concept name", "posts": ["p1", "p2", "p3", "p4", "p5"]},
+      {"concept": "Carousel (Static)", "posts": [...5],
+       "cards": [{"card": "1 Cover", "headline": "30 chars max"}, ...]},
       ...
     ],
     "headlines": ["h1", "h2", "h3", "h4", "h5"],
@@ -42,6 +44,7 @@ from .creative_plan import _build_ad_copy
 POST_MAX = 125
 HEADLINE_MAX = 40
 DESCRIPTION_MAX = 25
+CARD_HEADLINE_MAX = 30
 
 
 def validate(data) -> list[str]:
@@ -59,6 +62,18 @@ def validate(data) -> list[str]:
         for p in posts:
             if len(p) > POST_MAX:
                 problems.append(f"post over {POST_MAX} ({len(p)}): {p}")
+        cards = block.get("cards")
+        if cards is not None:
+            if len(cards) < 2:
+                problems.append(f"carousel '{name}': {len(cards)} cards (a carousel has 2 to 10)")
+            for card in cards:
+                h = card.get("headline", "")
+                if not h:
+                    problems.append(f"carousel '{name}': card '{card.get('card', '?')}' has no headline")
+                elif len(h) > CARD_HEADLINE_MAX:
+                    problems.append(f"carousel card headline over {CARD_HEADLINE_MAX} ({len(h)}): {h}")
+        elif "carousel" in name.lower():
+            problems.append(f"carousel '{name}' has no cards: give every tile a headline ({CARD_HEADLINE_MAX} max)")
     headlines = ad.get("headlines", [])
     if len(headlines) != 5:
         problems.append(f"{len(headlines)} headlines (need exactly 5)")

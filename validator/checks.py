@@ -26,6 +26,7 @@ from . import rules
 #   post_copy     an AD COPY post-copy cell (adds 125 char limit)
 #   headline      an AD COPY headline cell (adds 40 char limit)
 #   description   the AD COPY description cell (adds 25 char limit)
+#   card_headline a carousel tile headline in the CAROUSEL CARDS block (adds 30 char limit)
 #   video_hook    a video hook cell (spoken line; adds a generous word limit)
 #   static_hook   a static hook cell (adds 5 to 10 word limit)
 #   header        a document header paragraph (adds no-date check)
@@ -35,6 +36,7 @@ CONTENT_KINDS = {
     "post_copy",
     "headline",
     "description",
+    "card_headline",
     "video_hook",
     "static_hook",
     "hook_cell",
@@ -306,6 +308,7 @@ def check_lengths(seg: Segment) -> list:
         "post_copy": (rules.POST_COPY_MAX, "post copy"),
         "headline": (rules.HEADLINE_MAX, "headline"),
         "description": (rules.DESCRIPTION_MAX, "description"),
+        "card_headline": (rules.CARD_HEADLINE_MAX, "carousel card headline"),
     }
     if seg.kind in limits:
         limit, label = limits[seg.kind]

@@ -146,6 +146,40 @@ def run_set_evals():
     return failures
 
 
+def run_carousel_card_evals():
+    """Carousel tiles each carry a headline, 30 max (Liam 2026-12-16)."""
+    failures = []
+    r = validate_text("x" * 31, kind="card_headline")
+    if "length-limit" not in {v.rule for v in r.violations}:
+        failures.append("CARD [31 char tile headline] expected 'length-limit'")
+    if not validate_text("First session just £29", kind="card_headline").ok:
+        failures.append("CARD [22 char tile headline] expected clean")
+    try:
+        import openpyxl  # noqa: F401
+    except Exception:
+        return failures
+    from build.ad_copy import validate as ad_validate, build_ad_copy
+    posts = ["Short one here", "A second post that runs a fair bit longer than the first one does",
+             "Third", "Fourth post, mid length for the spread check", "Fifth post copy line"]
+    data = {"client_business_name": "Sample Studio", "campaign": "Eval",
+            "ad_copy": {"concepts": [{"concept": "Carousel (Static)", "posts": posts,
+                                      "cards": [{"card": "1 Cover", "headline": "Private PT in town"},
+                                                {"card": "2 End", "headline": "First session just £29"}]}],
+                        "headlines": ["One", "Two", "Three", "Four", "Five"], "description": "Tagline"}}
+    if ad_validate(data):
+        failures.append(f"CARD [valid carousel data] expected clean, got {ad_validate(data)}")
+    bad = json.loads(json.dumps(data)); del bad["ad_copy"]["concepts"][0]["cards"]
+    if not any("no cards" in p for p in ad_validate(bad)):
+        failures.append("CARD [carousel without cards] expected a build error")
+    with tempfile.TemporaryDirectory() as out_dir:
+        path = build_ad_copy(data, out_dir)
+        from validator.validate import scan_xlsx as collect_segments
+        kinds = [s.kind for s in collect_segments(path)]
+        if kinds.count("card_headline") != 2:
+            failures.append(f"CARD [built file] expected 2 card_headline cells, got {kinds.count('card_headline')}")
+    return failures
+
+
 def run_build_eval():
     try:
         import openpyxl  # noqa: F401
@@ -298,6 +332,8 @@ def main():
     failures = run_rule_evals()
     print("Running set-level evals...")
     failures += run_set_evals()
+    print("Running carousel card evals...")
+    failures += run_carousel_card_evals()
     print("Running build eval...")
     failures += run_build_eval()
     print("Running other-client eval...")
