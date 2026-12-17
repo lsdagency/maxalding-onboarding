@@ -3,7 +3,8 @@
 How the statics are built in Figma, and the scripts that apply the standard. Use the Figma MCP (`use_figma`, `get_screenshot`, `upload_assets`, `download_assets`).
 
 ## The file
-- File key `uI5CNyMcyOjnlTeUcReswu` (https://www.figma.com/design/uI5CNyMcyOjnlTeUcReswu). It sits in the Brim Hydration team drafts because the Figma MCP is logged in there; move it to a Maxalding team when one exists.
+- Master file key `Z9qjHSVdcTxRxBfehR9sqY` (https://www.figma.com/design/Z9qjHSVdcTxRxBfehR9sqY), "Maxalding Ad System (Copy)". Lian duplicated the original and built CSS PER-FIT there; Liam made it the master on 2026-12-17. Node ids in this file match the original (templates, Brand collection). The original `uI5CNyMcyOjnlTeUcReswu` is retired: never build in it.
+- New client sets go on a page of their own (the CSS PER-FIT section 2002:357 sits on the Unstoppable page because it was built before the switch).
 - Pages: Maxalding Standard (the rules sheet, 29:954), Templates (one ordered column plus the overview board 29:388), then one page per client campaign (for example "1 TO 360 / Four For Three", 2:22).
 - Variable collection "Brand" (VariableCollectionId:2:2): one mode per client (Maxalding 2:0, 1 TO 360 2:1). Variables: ink, paper, accent, on-accent and muted colours, font families and styles, display size and line height, font/body-size. A new client is a new mode.
 - Text styles Ad/Headline, Ad/Support, Ad/CTA, all bound to the font variables.

@@ -145,7 +145,7 @@ The process, craft standard and plan format are in skills/meta-video-edit.
 
 ## Statics
 
-Static ads are designed in the Maxalding Figma ad system (file uI5CNyMcyOjnlTeUcReswu) against the static design standard, then exported as final JPGs. Export each ad from Figma at 2x PNG, then:
+Static ads are designed in the Maxalding Figma ad system (master file Z9qjHSVdcTxRxBfehR9sqY) against the static design standard, then exported as final JPGs. Export each ad from Figma at 2x PNG, then:
 
 ```
 python -m design.export_statics "<png folder>" "<campaign folder>" --client 1TO360
