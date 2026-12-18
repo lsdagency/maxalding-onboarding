@@ -2,6 +2,12 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.52.1] - 2026-12-18
+
+### Added
+- `rollout.hold_budget`: a client who has capped spend keeps month 3 at the same budget instead of scaling up 50 percent (build/rollout.py, creative-rollout.md). From Eugene's £700 cap on the Colossus PT New Year Refresh.
+- writing-rules.md: for clients with English as a second language, take their content, never their grammar quirks. Scripts read as natural native English (Liam, Colossus PT).
+
 ## [0.52.0] - 2026-12-16
 
 ### Added

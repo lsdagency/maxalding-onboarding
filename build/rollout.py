@@ -138,7 +138,9 @@ def plan(rollout) -> dict:
     v, s, wv, ws = c["videos"], c["statics_m1"], c["video_winners"], c["static_winners"]
     c["currency"] = currency
     c["monthly_budget"] = budget
-    c["m3_budget"] = budget * (1 + M3_SPEND_UPLIFT)
+    # hold_budget: the client has capped spend, so month 3 keeps the same budget
+    c["hold_budget"] = bool(rollout.get("hold_budget"))
+    c["m3_budget"] = budget if c["hold_budget"] else budget * (1 + M3_SPEND_UPLIFT)
     c["months"] = [
         ("MONTH 1", (
             f"{v} unique video concepts, Hook 1 of each (the interview concept runs its strongest interview)\n"
@@ -148,8 +150,10 @@ def plan(rollout) -> dict:
             "Lian edits these after month 1)\n"
             f"Keep the {ws} winning statics and add {c['statics_m2_new']} new statics from the pack")),
         ("MONTH 3", (
-            f"Scale the winners with ad spend up 50 percent, to {money(c['m3_budget'], currency)} a month\n"
-            f"Test the last {c['statics_m3_new']} statics from the pack\n"
+            (f"Keep spend at {money(budget, currency)} a month (the client's cap) and put it behind the winners\n"
+             if c["hold_budget"] else
+             f"Scale the winners with ad spend up 50 percent, to {money(c['m3_budget'], currency)} a month\n")
+            + f"Test the last {c['statics_m3_new']} statics from the pack\n"
             "Start the creative pack for months 4 to 6")),
         ("SPARES", (
             f"{c['static_spares']} statics held back to swap in for a rejected or tired ad")),

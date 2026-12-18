@@ -14,7 +14,7 @@ Modelled on £1,000 a month. A bigger budget scales every number in proportion, 
 |---|---|
 | **Month 1** | 5 unique video concepts, Hook 1 of each. 5 unique static concepts. |
 | **Month 2** | Scale the 2 winning videos and test their other 2 hooks (4 new hook ads). Lian edits these after month 1. Keep the 2 winning statics and add 3 new statics from the pack. |
-| **Month 3** | Scale the winners with ad spend up 50 percent. Test the last 5 statics from the pack. Start the creative pack for months 4 to 6. |
+| **Month 3** | Scale the winners with ad spend up 50 percent (unless the client has capped spend: `"hold_budget": true` keeps month 3 at the same budget). Test the last 5 statics from the pack. Start the creative pack for months 4 to 6. |
 | **Static pack** | 15 statics: 5 in M1, 3 in M2, 5 in M3, and 2 spares to swap in for a rejected or tired ad. At least one is a carousel. |
 
 ## Hooks
