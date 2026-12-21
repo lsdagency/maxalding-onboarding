@@ -156,7 +156,7 @@ def plan(rollout) -> dict:
             + f"Test the last {c['statics_m3_new']} statics from the pack\n"
             "Start the creative pack for months 4 to 6")),
         ("SPARES", (
-            f"{c['static_spares']} statics held back to swap in for a rejected or tired ad")),
+            f"{c['static_spares']} {'static' if c['static_spares'] == 1 else 'statics'} held back to swap in for a rejected or tired ad")),
         ("PICKING WINNERS", (
             "Lowest cost per lead, read alongside CTR, thumb-stop ratio and hold rate")),
     ]
