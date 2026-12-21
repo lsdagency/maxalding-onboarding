@@ -66,7 +66,16 @@ Set the budget in the client data:
   - The winning videos with Hooks 2 and 3 cut onto the same body, which is 4 edits at £1,000.
   - Name which videos won, and why, in the ticket.
 - **Month 3:** no new video edits, as the winners scale.
-- **Statics:** built in the plugin through the Figma system (skills/meta-static-design), in the month order on the STATICS sheet. They go into Lian's ticket only when Liam asks for it.
+- **Statics:** built through the Figma system (skills/meta-static-design), in the month order on the STATICS sheet.
+  - When Liam asks Lian to build them, they get their **own static pack ticket**, never a section of the video ticket (Liam, 2026-12-21: "Why have you not created two separate tickets like you've just done for Fisica and CSS?").
+  - Copy the format of the latest static pack ticket in ClickUp (read it first, e.g. Fisica 14yk43r97w6), section for section:
+    - Brief, where to build, and the worked examples with each "what Liam changed" list carried forward and applied to this client.
+    - Setup, photos (named files, which are kit-only and which need stills), and the prompt to paste into Lian's Claude.
+    - The process, then what goes on each static by month (M1 first, sent for review on its own), with the template, photo and copy for each.
+    - The standard's rules, the client rules, export and upload, and links.
+  - Name it `[CLIENT] - [DATE] - [Campaign] Static Pack (Figma, N Statics, M1 First)`.
+  - Static copy goes in **word for word from the data file's statics rows**. Never write it from memory or add support lines the pack doesn't have.
+  - The video ticket then covers only the edits, in the format of the latest video ticket (e.g. Fisica 14yk43r9788): named takes per edit, what's not in this ticket, and the edit notes.
 - Every ticket follows the usual conventions:
   - named `[CLIENT] - [DATE] - [TASK]`
   - a final output Drive folder linked

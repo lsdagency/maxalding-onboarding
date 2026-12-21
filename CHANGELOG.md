@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.52.2] - 2026-12-21
+
+### Changed
+- creative-rollout.md, Briefing Lian: when Lian builds the statics they get their own static pack ticket in the format of the latest one (Fisica 14yk43r97w6), never a section of the video ticket. Static copy goes in word for word from the data file. From the NSF Personal Training New Year Refresh brief (Liam).
+
 ## [0.52.1] - 2026-12-18
 
 ### Added
