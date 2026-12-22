@@ -5,6 +5,8 @@ The full Video Ad Scripts document earns its structure when every concept carrie
 
 Document 1, built with build/video_ad_scripts.py. Apply ad-creative principles before writing hooks and scripts.
 
+**Invoke the skills for the bodies, not only the hooks** (Feedback 2026-12-22, YNR Outdoors). Liam: "have you used any of the skills to write these? Especially the social video scriptwriting skills and ad hook skills? These don't seem very social friendly". I had run ad-hooks and hook-writer for the hooks, then written the bodies from the guidelines alone, and they came out long (about 50 seconds) and brochure-like. Before writing any body, invoke `social-media-skills:short-form-video-script` and `ad-creative`, every round. Aim for about 75 spoken words including the hook (around 30 seconds), a body that pays off what the hook promised, short spoken lines with the odd aside ("here's the best bit"), and one short CTA. Muted on-screen text and cut points go in the edit ticket, not the scripts doc.
+
 ## Typography and header
 Helvetica Neue on every run (python-docx falls back to Cambria otherwise; set it explicitly on every run). Main heading size 16 bold; section subheadings size 14 bold; body and direction notes size 10; spoken lines in the takes table 11.5 (see the shoot sheet below). Header labels bold, values unbolded. No date in the header (CLIENT, CAMPAIGN, PREPARED BY only). Logo at the top.
 

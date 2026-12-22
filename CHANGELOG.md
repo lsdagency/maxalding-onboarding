@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.53.3] - 2026-12-22
+
+### Changed
+- script-guidelines.md: invoke short-form-video-script and ad-creative before writing script bodies, every round; about 75 spoken words including the hook. From Liam on YNR Outdoors ("These don't seem very social friendly").
+
 ## [0.53.2] - 2026-12-22
 
 ### Changed
