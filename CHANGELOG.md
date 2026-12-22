@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.53.1] - 2026-12-22
+
+### Changed
+- script-guidelines.md: the New Year touch stays subtle, about one hook per video, reversing the 0.53.0 wording that had it run through most hooks (Liam: "way too far"). From YNR Outdoors.
+
 ## [0.53.0] - 2026-12-22
 
 ### Added
