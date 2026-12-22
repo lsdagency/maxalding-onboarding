@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.53.4] - 2026-12-22
+
+### Changed
+- script-guidelines.md: a Myth Buster's middle names each myth out loud and answers it with a sourced fact, numbered, after one shared loop-opening line. From Liam on YNR Outdoors.
+
 ## [0.53.3] - 2026-12-22
 
 ### Changed
