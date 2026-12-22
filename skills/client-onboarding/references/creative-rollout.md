@@ -17,6 +17,8 @@ Modelled on £1,000 a month. A bigger budget scales every number in proportion, 
 | **Month 3** | Scale the winners with ad spend up 50 percent (unless the client has capped spend: `"hold_budget": true` keeps month 3 at the same budget). Test the last 5 statics from the pack. Start the creative pack for months 4 to 6. |
 | **Static pack** | 15 statics: 5 in M1, 3 in M2, 5 in M3, and 2 spares to swap in for a rejected or tired ad. At least one is a carousel. |
 
+**Month 1 statics lead with one image static, then one text-only static, then the carousel** (Liam, 2026-12-22, YNR Outdoors: "we should always lead with one image static and one text only static then the carousel"). They are the first three M1 rows, in that order; any further M1 statics follow. Big Type and Text Thread count as text only, a carousel as the carousel, and every other template as an image static. Set `"format": "text"` or `"image"` on a static to override (a Myth Buster on a plain background, for example). `build/rollout.py` refuses a pack that doesn't lead this way.
+
 ## Hooks
 
 - **Every video concept is briefed with 3 hooks.** The client films all 3 in the first shoot, so nobody goes back to film after month 1.

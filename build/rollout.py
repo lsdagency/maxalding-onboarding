@@ -24,6 +24,14 @@ The rule, modelled on 1,000 GBP a month and scaled in proportion:
     5 in month 3 and 2 spares to swap in for a rejected or tired ad. At least
     one static in the pack is a carousel.
 
+    Month 1 statics lead with one image static, then one text-only static,
+    then the carousel, in that order as the first three M1 rows (Liam,
+    2026-12-22, YNR Outdoors: "we should always lead with one image static and
+    one text only static then the carousel"). A static's format comes from its
+    template (Big Type and Text Thread are text only, a carousel is a
+    carousel, everything else is an image static); set "format": "text" or
+    "image" on the row to override it.
+
     Winners are picked on lowest cost per lead, read alongside CTR, thumb-stop
     ratio (3 second views over impressions) and hold rate.
 
@@ -63,6 +71,9 @@ SYMBOL = {"GBP": "£", "AUD": "AU$", "USD": "US$", "EUR": "€", "NZD": "NZ$", "
 
 MONTHS = ["M1", "M2", "M3", "Spare"]
 CAROUSEL_WORD = "carousel"
+# Templates with no photo (Figma ad system). Anything else counts as an image static.
+TEXT_ONLY_TEMPLATES = ("big type", "text thread", "ugly")
+M1_LEAD = ("image", "text", "carousel")
 
 
 def _half_up(x: float) -> int:
@@ -168,6 +179,30 @@ def _is_carousel(static) -> bool:
     return CAROUSEL_WORD in text
 
 
+def static_format(static) -> str:
+    """image, text or carousel. An explicit "format" on the row wins."""
+    fmt = str(static.get("format", "")).strip().lower()
+    if fmt in M1_LEAD:
+        return fmt
+    if _is_carousel(static):
+        return "carousel"
+    template = f"{static.get('template', '')} {static.get('concept', '')}".lower()
+    if any(t in template for t in TEXT_ONLY_TEMPLATES):
+        return "text"
+    return "image"
+
+
+def _check_m1_lead(statics, tag) -> list:
+    m1 = [x for x in statics if str(x.get("month", "")) == "M1"]
+    if len(m1) < len(M1_LEAD):
+        return []
+    got = [static_format(x) for x in m1[:len(M1_LEAD)]]
+    if got != list(M1_LEAD):
+        return [f"{tag}month-1 statics must lead with an image static, then a text-only static, "
+                f"then the carousel (first three M1 rows are {', '.join(got)})"]
+    return []
+
+
 def _check_counts(videos, statics, c, tag) -> list:
     problems = []
     m1 = [x for x in videos if str(x.get("month", "M1")) == "M1"]
@@ -184,6 +219,7 @@ def _check_counts(videos, statics, c, tag) -> list:
         problems.append(f"{tag}statics with no month (M1, M2, M3 or Spare): " + ", ".join(unplaced))
     if statics and not any(_is_carousel(x) for x in statics):
         problems.append(f"{tag}the static pack has no carousel")
+    problems += _check_m1_lead(statics, tag)
     return problems
 
 

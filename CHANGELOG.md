@@ -2,6 +2,14 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.53.0] - 2026-12-22
+
+### Added
+- Month 1 statics lead with one image static, then one text-only static, then the carousel (first three M1 rows). build/rollout.py classifies each static (Big Type and Text Thread are text only; `"format"` overrides) and refuses any other lead; evals cover the order and the override. creative-rollout.md and rules.yaml `m1_static_lead`. From Liam on YNR Outdoors.
+
+### Changed
+- script-guidelines.md: New Year campaigns lean into the new year across the hooks (shelf-life rule still holds); name places a cold viewer recognises, not niche landmarks; a front-end price always says it is the first session only; the "gyms won't notice, we will" accountability line is out unless Liam asks. From Liam on YNR Outdoors.
+
 ## [0.52.2] - 2026-12-21
 
 ### Changed

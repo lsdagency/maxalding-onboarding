@@ -273,6 +273,16 @@ def run_rollout_evals():
                               if "Carousel" in s["template"] else s for s in no_carousel["statics"]]
     if not any("carousel" in p for p in check(no_carousel)):
         failures.append("ROLLOUT a pack with no carousel should be flagged")
+    wrong_lead = copy.deepcopy(data)
+    m1 = [x for x in wrong_lead["statics"] if x["month"] == "M1"]
+    m1[0], m1[2] = m1[2], m1[0]   # carousel first
+    wrong_lead["statics"] = m1 + [x for x in wrong_lead["statics"] if x["month"] != "M1"]
+    if not any("lead with an image static" in p for p in check(wrong_lead)):
+        failures.append("ROLLOUT month-1 statics not led image, text-only, carousel should be flagged")
+    override = copy.deepcopy(data)
+    override["statics"][1] = dict(override["statics"][1], template="Myth Buster", format="text")
+    if check(override):
+        failures.append(f"ROLLOUT a row marked format text should count as text only: {check(override)}")
     one_hook = copy.deepcopy(data)
     one_hook["scripts"]["concepts"][0]["hooks"] = one_hook["scripts"]["concepts"][0]["hooks"][:1]
     if not any("hooks" in p for p in check(one_hook)):
