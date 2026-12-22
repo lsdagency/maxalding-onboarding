@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.53.2] - 2026-12-22
+
+### Changed
+- script-guidelines.md: hook mechanisms are checked across the whole pack, so a mechanism (for example share with a friend) appears once in the picks. From Liam on YNR Outdoors.
+
 ## [0.53.1] - 2026-12-22
 
 ### Changed
