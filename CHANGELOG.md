@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.53.5] - 2026-12-31
+
+### Changed
+- instagram-research.md: keep transcribing reels until at least ten have the client talking; tie each spoken beat to a real line; the client's speech habits beat the house style on scripts and CRM. From Liam on Bruce Cadogan Total Fitness.
+
 ## [0.53.4] - 2026-12-22
 
 ### Changed
