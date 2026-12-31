@@ -1,5 +1,7 @@
 # CRM Automation copy guidelines
 
+**The CRM is a tab in the Creative Plan, not its own doc (Liam, 2026-12-31, Bruce Cadogan Total Fitness).** build/asset_tracker.py writes data["crm"] to a CRM worksheet, one row per email or text: WORKFLOW, SEND, TYPE, SUBJECT, MESSAGE, BUTTON. No direction notes and no trigger write-ups. List "CRM Automation" in skip_deliverables so the old doc isn't built. One point per message: emails about 25 to 60 words, texts one or two sentences.
+
 Document 4, built with build/crm_automation.py. Apply email-sequence principles before writing any email. Same typography and header, no date, logo at top.
 
 ## Structure

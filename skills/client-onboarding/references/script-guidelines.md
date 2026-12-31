@@ -10,12 +10,20 @@ Document 1, built with build/video_ad_scripts.py. Apply ad-creative principles b
 ## Typography and header
 Helvetica Neue on every run (python-docx falls back to Cambria otherwise; set it explicitly on every run). Main heading size 16 bold; section subheadings size 14 bold; body and direction notes size 10; spoken lines in the takes table 11.5 (see the shoot sheet below). Header labels bold, values unbolded. No date in the header (CLIENT, CAMPAIGN, PREPARED BY only). Logo at the top.
 
+## Keep it lean (Liam, 2026-12-31, Bruce Cadogan Total Fitness)
+"There's too much overexplanation throughout all of these docs, we don't need that much." This beats any older line below that asks for more.
+- Say each thing once. If the table shows it (where, what they film, how long), no summary line, `what` line or tip repeats it. `scripts.summary` and `what` are optional; leave them out by default.
+- Four tips at most, one short sentence each.
+- `carry_on` is for talking heads, where the edit needs a clean join. Never on a voiceover.
+- B-Roll rows are a few words: the clip, the angle, the length.
+- Plan NOTES hold only what the editor or designer can't work out from the row. No sources, no "ties to", no strategy.
+- THE SHAPE OF THIS VIDEO strip is gone (0.54.0); it repeated the takes table.
+
 ## Shoot-sheet layout (Liam, 2026-11-20, Fisica)
 Liam: "a big document of text is really hard to read... there has to be a better way to display the scripts and filming instructions". Since 0.42.0, build/video_ad_scripts.py lays the doc out on A4 like a shoot sheet:
 - Page one: WHAT WE NEED FROM YOU as one table of the whole shoot (# | VIDEO | WHERE | WHAT YOU FILM | DONE box). `scripts.summary` sits under it, so keep it to the lines the table can't say (releases, how long a take is). Then BEFORE YOU FILM as a grid of tip boxes.
-- One page per video: a black banner (VIDEO n OF N, plain title), an at-a-glance strip (ON CAMERA, WHERE, YOU FILM, FINISHED AD), the one line on what it is, numbered HOW TO FILM steps, THE SHAPE OF THIS VIDEO strip for labelled steps, then the takes table (one sentence per line, a Filmed box per take) or numbered questions.
+- One page per video: a black banner (VIDEO n OF N, plain title), an at-a-glance strip (ON CAMERA, WHERE, YOU FILM, FINISHED AD), the one line on what it is, numbered HOW TO FILM steps, then the takes table (one sentence per line, a Filmed box per take) or numbered questions.
 - Concept fields: `where` (a short location, and then take it out of how_to_film), `you_film` (for example "3 openings and 1 ending, about 10 minutes"), `ad_length` when the finished ad isn't the script length (a hook test with a reused middle, interviews), and `carry_on` for the line a hook-test opening carries into. The builder works out the rest.
-- The intro line shouldn't repeat the steps the shape strip shows.
 - Every video should fit one page. Render it (Word to PDF) and trim wording or steps if a row spills.
 
 ## Layout: easy to follow, no AI commentary (Liam, 2026-10-22)

@@ -299,6 +299,14 @@ def run_rollout_evals():
         return failures
     from build.asset_tracker import build_asset_tracker
     with tempfile.TemporaryDirectory() as out_dir:
+        crm = copy.deepcopy(data)
+        crm["crm"] = {"workflows": [{"name": "Lead Follow Up", "messages": [
+            {"type": "sms", "delay": "Immediately", "body": "[CLIENT ACTION: add a story]"}]}]}
+        path = build_asset_tracker(crm, out_dir)
+        if "CRM" not in openpyxl.load_workbook(path).sheetnames:
+            failures.append("CRM copy should build into a CRM tab of the Creative Plan")
+        if not any(v.rule == "crm-placeholder" for v in validate_paths([path]).errors):
+            failures.append("CRM tab placeholder should be flagged")
         path = build_asset_tracker(copy.deepcopy(data), out_dir)
         result = validate_paths([path])
         for v in result.errors:

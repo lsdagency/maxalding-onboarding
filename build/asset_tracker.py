@@ -52,9 +52,8 @@ def _default_ads(video):
     if video.get("month", "M1") != "M1":
         return ""
     if video.get("kind") == "interview":
-        return (f"{R.INTERVIEWS_PER_CONCEPT} interviews, 3 different people. "
-                "Strongest runs in M1, the other 2 in M2 if it wins")
-    return f"{R.HOOKS_PER_VIDEO} hooks. Hook 1 runs in M1, Hooks 2 and 3 in M2 if it wins"
+        return (f"{R.INTERVIEWS_PER_CONCEPT} interviews, 3 different people")
+    return f"{R.HOOKS_PER_VIDEO} hooks"
 
 
 def _letter(i):
@@ -106,8 +105,7 @@ def _plan_rows(p, site=None):
 def _rollout_sheet(wb, rollout):
     ws = wb.create_sheet("ROLLOUT")
     T.set_column_widths(ws, {"A": 26, "B": 90})
-    hooks = ("VIDEO HOOKS", f"Every video concept is briefed and filmed with {R.HOOKS_PER_VIDEO} hooks. "
-                            "The interview concept films 3 different people instead")
+    hooks = ("VIDEO HOOKS", f"{R.HOOKS_PER_VIDEO} per video, or 3 people on the interview concept")
     sites = R.site_budgets(rollout)
     if sites:
         rows = [hooks]
@@ -124,6 +122,35 @@ def _rollout_sheet(wb, rollout):
         T.plan_align(ws.cell(row=idx, column=2, value=value), 2)
         lines = str(value).count("\n") + 1
         ws.row_dimensions[idx].height = max(T.XLSX_MIN_ROW_HEIGHT, 16 * lines + 8)
+    return ws
+
+
+CRM_COLUMNS = ["#", "WORKFLOW", "SEND", "TYPE", "SUBJECT", "MESSAGE", "BUTTON"]
+CRM_WIDTHS = {"A": 5, "B": 20, "C": 18, "D": 11, "E": 32, "F": 80, "G": 22}
+CRM_TYPES = {"sms": "SMS", "whatsapp": "WhatsApp"}
+
+
+def _crm_sheet(wb, crm):
+    """The CRM copy, one row per email or text (Liam, 2026-12-31, Bruce Cadogan
+    Total Fitness). The copy only: no direction notes, no trigger write-ups."""
+    ws = wb.create_sheet("CRM")
+    T.set_column_widths(ws, CRM_WIDTHS)
+    for i, name in enumerate(CRM_COLUMNS, start=1):
+        T.plan_align(ws.cell(row=1, column=i, value=name), i, header=True)
+    ws.row_dimensions[1].height = T.XLSX_MIN_ROW_HEIGHT
+    ws.freeze_panes = "A2"
+    r = 2
+    for workflow in crm["workflows"]:
+        for m in workflow.get("messages", []):
+            body = m.get("body", "")
+            values = [r - 1, workflow.get("name", ""), m.get("delay", ""),
+                      CRM_TYPES.get(m.get("type", "email").lower(), "Email"),
+                      m.get("subject", ""), body, m.get("cta", "")]
+            for c, value in enumerate(values, start=1):
+                T.plan_align(ws.cell(row=r, column=c, value=value), c)
+            lines = sum(len(p) // 75 + 1 for p in body.split("\n"))
+            ws.row_dimensions[r].height = max(T.XLSX_MIN_ROW_HEIGHT, 15 * lines + 12)
+            r += 1
     return ws
 
 
@@ -156,6 +183,9 @@ def build_asset_tracker(data, out_dir):
 
     if R.active(data):
         _rollout_sheet(wb, data["rollout"])
+
+    if data.get("crm", {}).get("workflows"):
+        _crm_sheet(wb, data["crm"])
 
     path = os.path.join(out_dir, T.deliverable_filename(
         data["client_business_name"], "Creative Plan", campaign=data.get("campaign")))

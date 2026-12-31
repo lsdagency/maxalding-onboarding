@@ -337,8 +337,9 @@ def check_crm_placeholders(segments, path) -> list:
     import re
     from .checks import Violation
 
+    # The CRM doc, or the CRM tab of a Creative Plan (since 0.54.0).
     if "crm automation" not in os.path.basename(path).lower():
-        return []
+        segments = [seg for seg in segments if " [CRM!" in seg.location]
     found = []
     pattern = re.compile(r"\[\s*CLIENT ACTION", re.IGNORECASE)
     for seg in segments:
@@ -448,7 +449,7 @@ def scan_file(path: str, check_names: bool = True) -> list:
     violations.extend(run_set_checks(segments))
     if ext in DOCX_EXTS or ext in XLSX_EXTS:
         violations.extend(check_other_clients(segments, other_client_names(path)))
-    if ext in DOCX_EXTS:
+    if ext in DOCX_EXTS or ext in XLSX_EXTS:
         violations.extend(check_crm_placeholders(segments, path))
     if ext in XLSX_EXTS:
         violations.extend(check_rollout(path))

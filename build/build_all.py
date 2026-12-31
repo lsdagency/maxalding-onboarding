@@ -108,7 +108,8 @@ def build_all(data, out_dir, workspace=None):
             outputs["Meta Lead Form Copy"] = build_lead_form(data, out_dir, lead_form_only=True)
     else:
         outputs["Landing Page Copy"] = build_landing_page(data, out_dir, workspace=workspace)
-    outputs["CRM Automation"] = build_crm_automation(data, out_dir, workspace=workspace)
+    if "CRM Automation" not in skip:
+        outputs["CRM Automation"] = build_crm_automation(data, out_dir, workspace=workspace)
     return outputs
 
 

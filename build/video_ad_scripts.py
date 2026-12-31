@@ -276,17 +276,6 @@ def _steps(doc, steps):
     _widths(table, [1.0, PAGE_WIDTH_CM - 1.0])
 
 
-def _flow(doc, labels):
-    """The shape of the video as a strip of numbered steps, left to right."""
-    table = _grid(doc, len(labels), border="FFFFFF", border_size=24)
-    cells = table.add_row().cells
-    for i, (cell, label) in enumerate(zip(cells, labels), start=1):
-        _shade(cell, FILL_LIGHT)
-        _cell_text(cell, str(i), bold=True, size=12, center=True, space_after=0, space_before=0)
-        _cell_text(cell, label, bold=True, size=8.5, center=True, first=False, space_after=1)
-    _widths(table, [PAGE_WIDTH_CM / len(labels)] * len(labels))
-
-
 def _sentences(text):
     """One sentence per line, so a take reads like a prompter, not a paragraph."""
     parts = re.split(r"(?<=[.?])\s+(?=[\"\[A-Z])", (text or "").strip())
@@ -400,11 +389,11 @@ def _kind(concept):
 
 
 def _script_plan(concept):
-    """The takes of a scripted video: rows, the whole-video row and flow labels.
+    """The takes of a scripted video: rows, the whole-video row and finished length.
 
     Labelled beats (a single-problem video's steps: the problem, how people
     notice it, why it keeps coming back, what we do, proof) get a numbered row
-    each and a flow strip, so the client sees the shape (Liam, 2026-11-19).
+    each (Liam, 2026-11-19). The strip repeating them went on 2026-12-31.
     """
     hooks = [h for h in concept.get("hooks", []) if h]
     beats = concept.get("script", [])
@@ -453,9 +442,7 @@ def _script_plan(concept):
                  "Each video, opening line to ending" if test else "Opening line to ending",
                  whole_len)
         finished = whole_len
-    flow = [opening] + [b.get("label") or "Middle" for b in spoken] + (
-        ["Ending"] if concept.get("cta") else []) if labelled else None
-    return rows, whole, flow, finished
+    return rows, whole, finished
 
 
 def _you_film(concept, kind, rows=None):
@@ -480,8 +467,8 @@ def build_video_ad_scripts(data, out_dir, workspace=None):
     Page one: the header, WHAT WE NEED FROM YOU as one table of every video
     (where, what you film, a box to tick), then BEFORE YOU FILM as a grid of
     tips. Then one page per video: a title banner, an at-a-glance strip, the
-    one line on what it is, numbered HOW TO FILM steps, THE SHAPE OF THIS VIDEO
-    where it has labelled steps, and the takes or questions.
+    one line on what it is and numbered HOW TO FILM steps where given, and the
+    takes or questions.
     """
     doc = T.new_document()
     from docx.shared import Cm
@@ -583,7 +570,7 @@ def build_video_ad_scripts(data, out_dir, workspace=None):
         name = concept.get("name", "")
         hooks = [h for h in concept.get("hooks", []) if h]
         beats = concept.get("script", [])
-        rows, whole, flow, finished = plans.get(n, (None, None, None, None))
+        rows, whole, finished = plans.get(n, (None, None, None))
 
         # Every video on its own page, opened by a banner. A plain
         # client-facing title ("The parent video") stands in for the agency
@@ -627,9 +614,6 @@ def build_video_ad_scripts(data, out_dir, workspace=None):
             _steps(doc, how)
 
         if kind == "script":
-            if flow:
-                _section(doc, "The shape of this video")
-                _flow(doc, flow)
             _section(doc, "What to say")
             # The whole-video length already sits in the at-a-glance strip as
             # FINISHED AD, so the row only stays when it says something new:

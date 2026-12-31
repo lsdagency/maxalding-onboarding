@@ -2,6 +2,14 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.54.0] - 2026-12-31
+
+### Changed
+- The CRM copy is a CRM tab in the Creative Plan, one row per message. The placeholder check covers it.
+- Leaner docs: no shape strip in the scripts doc, shorter ADS and ROLLOUT wording, "Keep it lean" rules in script-guidelines.md.
+- instagram-research.md: keep the client's sentence length.
+All from Liam on Bruce Cadogan Total Fitness.
+
 ## [0.53.6] - 2026-12-31
 
 ### Changed
