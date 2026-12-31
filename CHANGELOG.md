@@ -2,6 +2,12 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.54.1] - 2026-12-31
+
+### Changed
+- The asset tracker takes existing organic posts as ready-made ads (kind "existing", month Extra, link in FINAL ASSET).
+- script-guidelines.md: no label tacked onto a spoken line. Both from Liam on Bruce Cadogan Total Fitness.
+
 ## [0.54.0] - 2026-12-31
 
 ### Changed

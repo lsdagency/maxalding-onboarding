@@ -11,8 +11,9 @@ Three worksheets, VIDEOS, STATICS and ROLLOUT, no DATE column, vertically centre
 2026-12-10): MONTH says when each asset runs, ROLLOUT says the month-by-month plan.
 
 data["rollout"]: {"monthly_budget", "currency"} or {"waived": "<reason>"}
-data["videos"]:  [{"concept", "month" (M1 | Extra), "kind" (script | interview),
-                   "on_camera", "ads", "filmed" (To film | Filmed | Not needed), "notes"}]
+data["videos"]:  [{"concept", "month" (M1 | Extra), "kind" (script | interview | existing),
+                   "on_camera", "ads", "filmed" (To film | Filmed | Not needed), "final_asset", "notes"}]
+                  An existing organic post run as an ad: kind "existing", month "Extra", its link in final_asset.
 data["statics"]: [{"concept", "month" (M1 | M2 | M3 | Spare | Extra), "template",
                    "headline", "photo", "notes"}]
 Multi-site clients: rollout {"currency", "sites": {name: monthly budget}} and a "site"
@@ -49,6 +50,8 @@ BUDGET_LABEL = "BUDGET (GBP EQUIVALENT)"
 
 
 def _default_ads(video):
+    if video.get("kind") == "existing":
+        return "Run the post as is"
     if video.get("month", "M1") != "M1":
         return ""
     if video.get("kind") == "interview":
@@ -167,7 +170,9 @@ def build_asset_tracker(data, out_dir):
     ws.title = "VIDEOS"
     video_rows = [[v.get("month", "M1"), v["concept"], v.get("on_camera", ""),
                    v.get("ads") or _default_ads(v),
-                   v.get("filmed", "To film"), v.get("status", "Briefed"), "", v.get("notes", "")]
+                   v.get("filmed", "Not needed" if v.get("kind") == "existing" else "To film"),
+                   v.get("status", "Signed Off" if v.get("kind") == "existing" else "Briefed"),
+                   v.get("final_asset", ""), v.get("notes", "")]
                   for v in data.get("videos", [])]
     cols, widths, video_rows = _with_site(VIDEO_COLUMNS, VIDEO_WIDTHS, video_rows, data.get("videos", []))
     _sheet(ws, cols, widths, video_rows, VIDEO_STATUS,

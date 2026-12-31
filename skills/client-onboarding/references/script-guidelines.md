@@ -15,6 +15,7 @@ Helvetica Neue on every run (python-docx falls back to Cambria otherwise; set it
 - Say each thing once. If the table shows it (where, what they film, how long), no summary line, `what` line or tip repeats it. `scripts.summary` and `what` are optional; leave them out by default.
 - Four tips at most, one short sentence each.
 - `carry_on` is for talking heads, where the edit needs a clean join. Never on a voiceover.
+- Never tack a label onto the end of a spoken line. "I'm a personal trainer in Hainault, and it's one to one" is "so odd and not how a human speaks"; say what it means: "when you train with me it's just me and you".
 - B-Roll rows are a few words: the clip, the angle, the length.
 - Plan NOTES hold only what the editor or designer can't work out from the row. No sources, no "ties to", no strategy.
 - THE SHAPE OF THIS VIDEO strip is gone (0.54.0); it repeated the takes table.
