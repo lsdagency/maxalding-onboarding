@@ -7,7 +7,7 @@
 #
 # Keep this file clean: no em dashes, en dashes, exclamation marks or ellipses.
 
-version: "0.53.5"
+version: "0.53.6"
 
 banned_characters:
   - id: em-dash

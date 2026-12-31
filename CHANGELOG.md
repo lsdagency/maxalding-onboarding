@@ -2,6 +2,11 @@
 
 All notable changes to the Maxalding Onboarding plugin. Each rule change is traceable to the client and date it came from via rules/rules.yaml and the Onboarding Feedback Log.
 
+## [0.53.6] - 2026-12-31
+
+### Changed
+- instagram-research.md: the client's best-performing posts decide the ad format and at least one angle; organic sign-offs stay out of ad endings. From Liam on Bruce Cadogan Total Fitness.
+
 ## [0.53.5] - 2026-12-31
 
 ### Changed
